@@ -1,14 +1,15 @@
-# **Payara Wiki**
+# **Payara Wiki (Japanese)**
 ![Payara Logo](https://s3-eu-west-1.amazonaws.com/payara.co/Fish-alone.jpg)
 
-## Welcome to the Payara wiki!
-In this wiki you will find documentation for how to use the new features integrated into Payara Server, as well as other useful information.
+## Payara wiki へようこそ!
+この wiki は、Payara Server に組み込まれた新機能の使い方に関するドキュメントを、他の有益な情報も含めて提供します。
+> この wiki は、[Payara プロジェクトの公式 wiki](https://github.com/payara/Payara/wiki) を HASUNUMA Kenji が日本語に翻訳したものです。誤訳や改善提案等があればご連絡ください。
 
 ## [Build Instructions](Build-Instructions)
-On this page you'll find the instructions for building Payara from the source code.
+このページでは、Payara をソースコードからビルドする手順を提供します。
 
 ## [Documentation](Documentation)
-On this page you'll find the documentation for each of the releases of Payara Server.
+このページでは、Payara Server の各リリースに関するドキュメントを提供します。
 
 ## [General Information](General-Info)
-On this page you'll find general information about the Payara project.
+このページでは、Payara プロジェクトに関する全般的な情報について提供します。

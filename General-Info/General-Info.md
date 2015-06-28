@@ -1,52 +1,55 @@
 ![Payara Logo](https://s3-eu-west-1.amazonaws.com/payara.co/Fish-alone.jpg)
 
-## Welcome to the Payara wiki General Information Page!
-This page provides some general information about the Payara Project.
+## Payara wiki の Generic Information ページへようこそ!
+このページでは、Payara Project に関するいくつかの全般的な情報について提供します。
 
-## Release Strategy
-Payara has a release every quarter. Each release incorporates fixes and enhancements from the Payara team, GlassFish upstream, and the community.
+## リリース戦略
+Payara は四半期ごとにリリースを行います。それぞれのリリースには Payara チーム、(上流の) GlassFish、およびコミュニティの貢献によるバグフィックスと機能追加が含まれます。
 
-### Naming Strategy
-The payara naming strategy works off of the pre-existing GlassFish Strategy. The Payara naming strategy is to append the year and quarter as the final dot version of the release. For example, for the Payara release built on GlassFish 4.1, released in quarter 3 of 2015, the version number would be payara-4.1.153.
+### 命名規約
+Payara の命名規約は既存の GlassFish のそれとは異なります。Payara の命名規約には、リリースの最後のドット・バージョンにリリース年および四半期を追加します。例えば、GlassFish 4.1 からビルドした Payara のうち、2015 年の第 3 四半期にリリースするものについては、バージョン番号は payara-4.1.153 となります。
 
-In the case of updates, we will simply attach an additional point number to the end of the version number described above. For example, if a patch is released for Payara 4.1.152, the version number would be 4.1.152.1. This will be in addition to any extra point releases that Oracle do for GlassFish, so it's possible for a version number to be something like 4.1.1.152.1!
+個別のアップデートに関しては、私達はバージョン番号の最後にそれを示す情報を付加します。例えば、Payara 4.1.152 に対してパッチリリースを行った場合、そのバージョンは 4.1.152.1 とします。これは Oracle が GlassFish のバージョン番号を変更した場合などにも適用します。例えば、GlassFish のバージョンが 4.1.1 に上がった場合、Payara のバージョン番号はそれに合わせて 4.1.1.152.1 のように変更します。
 
-Releases will also have a name attached to the release. For example, the name attached to Payara 4.1.152 is #badassfish.
+各リリースにはバー上番号とは別に名前を付けることがあります。例えば、Payara 4.1.152 には #badassfish という名前が付けられています。
 
-### Work Strategy
-From Payara 4.1.152 onwards, we will be implementing a strategy concerning pulling in changes from the GlassFish upstream, and to making changes late into a release's development time.
+### 作業方針
+Payara 4.1.152 以降の改善は、私達は (上流の) GlassFish からの変更を取り込むような形で実装を行っており、変更の取り込みに少し時間がかかっています。
 
-#### Change Freeze
-Two to three weeks before a release, we will implement a change freeze. This means that no new features or changes will go into the coming release of Payara.
-The remaining two to three weeks will be used for finding any bugs brought on by changes and fixes implemented for the coming release. If any bugs are found, these will be corrected before the release; if we can't fix it before the release date, we will simply revert the change that caused the bug (pending a review).
+#### 実装変更の凍結について
+リリースの 2～3 週間前には、私達は実装の変更を凍結します。これは新機能や変更点が新しい Payara に悪い影響を与えていないことを確認するためのものです。
+2～3 週間経過後、次のリリースに盛り込んだ機能追加やバグフィックスに関わる実装にバグが見つからないことを確認します。もし、何かバグが発見された場合には、それを以前の状態に戻します。もし私達がリリース日までにバグを修正しきれなかった場合、変更点を元に戻してレビューの差し戻しをします。
 
-#### GlassFish Upstream Cherry-Pick
-We aim to do three cherry picks from the GlassFish upstream for each release: just after a release; at the beginning of the penultimate month of the release; and again at the beginning of the final month of the release (before the change freeze).
-This to allow us time to find and fix any errors that may be brought in from the GlassFish upstream.
+#### (上流の) GlassFish からの Cherry-Pick
+私達は (上流の) GlassFish から 3 回のチェリー・ピックを行うようにしています。まずはリリース作業の開始直後、次にリリース作業の 2 ヶ月目の初め、そしてリリース作業最終月の初め (実装変更の凍結前まで) に再度実施します。これにより、私達は (上流の) GlassFish で修正されたエラーを取り込む機会を得ています。
 
-If a bug fix is committed to the GlassFish upstream during our change freeze, we will consider pulling in that solitary commit before the release.
+> 訳注: Payara は四半期ごとのリリースとなるため、各リリース作業は 3 ヶ月となっています。
+
+もし、私達の変更がリリース前のフリーズ中にバグフィックスが (上流の) GlassFish で行われた場合は、私達はリリースとは独立したコミットとして (リリース前に) この変更を取り込みます。
 
 ## GitHub
-The Payara project is hosted on GitHub, allowing us to make use of the various tools GitHub has integrated for managing projects.
-GitHub also makes allowing the community access to view and edit the source code very easy and public.
+Payara project は GitHub 上にホスティングしており、GitHub と連携可能な様々なツールをプロジェクト管理に使用し、また連携させる個が可能です。
+GitHub はまた、コミュニティの皆様がソースコードを参照または変更するのにとても簡単な方法を用意しています。
 
-### How to Contribute
-We make use of the Fork and Pull model (see here: https://help.github.com/articles/using-pull-requests/). This means that if you want to make any changes, you'll need to fork the Payara project and make your changes in your own repository. You will then need to create a pull request back into the Payara project's master branch to merge your changes into the main project. 
+### Payara に貢献するには？
+私達は "Fork and Pull" モデル (see here: https://help.github.com/articles/using-pull-requests/) を採用しています。これは、もしバグ修正や改善点等が見つかった場合、Payara project をフォークしてご自身のリポジトリで変更の妥当性をチェックすることができることを意味します。あなたが変更箇所を Payara project へ pull request へ送信する場合は、あなたのリポジトリの master ブランチから Payara の master ブランチへマージする形で行ってください。
 
-Before we merge your pull request though, you must read and sign the Individual Contributor License Agreement (CLA) before sending it to us at the address specified on the document, or as an email attachment to info@payara.co.
+あなたがご自身の pull request を送信する場合には、事前に Individual Contributor License Agreement (CLA) を熟読し、連絡先の記入と承認のサインを行った上で、FAX で送信するか、スキャンしたものをメールに添付して info@payara.co までお送りください。
 
-Once we've received the CLA and checked it for any mistakes, we'll allow any pull requests you've made to start being merged.
+私達は CLA を受け取って誤りがないかチェックした後、GitHub アカウントに pull request の権限を追加します。
 
-In most cases, pull requests will not be merged immediately. This is to allow the Payara team, and other members of the community, to review and dliberate over any of the changes made; we will typically wait 2-3 days before merging any pull requests.
+> 訳注: CLA 送付からすべての手続きが完了するまで、概ね数日～1 週間以内です。
 
-### Issue Tracking
-We make use of GitHub's integrated issue tracker to allow the community to create enhancement and bug fix requests. The only requirements to create a bug fix or enhancement request is a GitHub account, and a reproducible bug or idea for an enhancement; you do not need to sign the CLA to create an enhancement or bug fix request.
+ほとんどのケースでは、pull request を送信してもすぐにマージされるとは限りません。pull request の承認可否の判断は Payara team と、他のコミュニティのメンバーによるレビューによって行われます。このレビューは pull request 送信から概ね 2～3 日程度で行われます。
 
-Someone on the Payara team, or someone from the community, will then investigate and converse with you about the enhancement request or bug.
+### 課題管理
+私達は GitHub の Issue tracker を Payara team と Community が新しい機能拡張や、バグフィックスの受付について利用しています。唯一の参加条件は、バグフィックスや機能追加をリクエストするための GitHub アカウントを保持していることです。できればバグや機能拡張を再現できる情報があると助かります。なお、バグフィックスや機能追加をリクエストするだけであれば、前出の CLA の提出は不要です (訳注: つまり、GitHub のアカウントさえあればどなたでも参加できます)。
 
-We also attach labels and milestones to issues to help both us, and the community, search through and track issues.
+Payara team のうち数人、あるいはコミュニティの有志は、機能拡張リクエストまたはバグ報告に対して検証や比較を行っています。
 
-### Documentation
-We make use of GitHub's in-built wiki to store and host our technical documentation about Payara, as well as general information (such as this document) about the Payara project.
+彼らはまた、Issues にラベルやマイルストーンを付加し、コミュニティはそれをもとに Issues を探したり、あるいは定期的に負ったりしています。
 
-For technical documentation, we only store documentation that we have written, which typically pertains to new or modified features and commands made by us or the community; we do not host GlassFish documentation, nor will we rewrite it for unmodified modules.
+### ドキュメンテーション
+私達は GitHub 埋め込みの wiki を Payara の技術文書や、Payara project 全体の情報 (このドキュメントのように) をホスティングするために使用しています。
+
+技術文書については、私達は可能な限りで、基本機能に追加された新機能あるいは機能追加、コミュニティによって提供されたコマンドなどについて執筆しています。しかし、GlassFish のドキュメントを完全に書き換えるほどの体力はありませんし、また GlassFish のドキュメントで変化のないものについては書き換える必要はないと考えています。

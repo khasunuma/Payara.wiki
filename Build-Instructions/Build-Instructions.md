@@ -1,60 +1,49 @@
+# **Payara Wiki (Japanese)**
 ![Payara Logo](https://s3-eu-west-1.amazonaws.com/payara.co/Fish-alone.jpg)
 
-## Welcome to the Payara wiki Build Instructions Page!
-This page provides instructions on how to build the Payara source code.
+## Payara wiki のビルド手順ペーシへようこそ!
+このページでは、Payara をソースコードからビルドするための手順を提供します。
 
-## Prerequisites
-To build and run Payara, your environment must be set up with the following:
+## 事前準備
+Payara をビルドし実行するためには、各自の環境に以下の設定を行わなければなりません。
 
-* Oracle JDK 7 Update 65 or later, or Oracle JDK 8 Update 20 or later.
-* Maven 3.0.3 or above
-* Git
-* A JAVA_HOME environment variable pointing to the JDK install location (e.g. /home/user/jdk11.8.0_45/)
-* A PATH environment variable that has a pointer to the Java binaries (JAVA_HOME/bin)
+* Oracle JDK 7 Update 65 以降、または Oracle JDK 8 Update 20 以降のインストール
+* Maven 3.0.3 以降のインストール
+* Git のインストール
+* JAVA_HOME 環境変数が JDK のインストール場所を指し示していること (例: /home/user/jdk11.8.0_45/)
+* PATH 環境変数が Java のバイナリを指し示していること (例: JAVA_HOME/bin)
 
-You can also optionally add the Maven _bin_ folder to the PATH environment variable as well, and the documentation will assume that you have done so.
+Maven の bin フォルダを PATH 環境変数に追加することもできます (オプション)。このドキュメントでは以降、各自がその手順を実施しているものと見なします。
 
-## Configuring Maven
-If using JDK 7, you will need to increase the heap size and PermGen size to prevent the build process from running out of memory.
+## Maven の構成
+JDK 7 を使用している場合、ビルド中に out of memory とならないよう、ヒープサイズと PermGen サイズを拡大しておく必要があります。
 
-Create a MAVEN_OPTS environment variable and set it as:
+MAVEN_OPTS 環境変数を作成し、以下の値を設定してください。
 
-```Shell
--Xmx1024m -XX:MaxPermSize=512m 
+```
+-Xmx1024m -XX:MaxPermSize=512m
 ```
 
-If using JDK 8, PermGen has been replaced by Metaspace, which can increse its maximum size on its own, so you only need to increase the heap size:
+JDK 8 を使用している場合、PermGen は Metaspace に置き換えられたため、ヒープサイズの拡大のみ指定する必要があります。
 
-```Shell
+```
 -Xmx1024m
 ```
 
-## Getting the Source Code
-To download the Payara source code, open a terminal or Git Bash window, navigate to the directory you would like the source code to be downloaded to, and run `git clone https://github.com/payara/Payara.git`.
+## ソースコードの取得
+Payara のソースコードをダウンロードするには、ターミナルか Git Bash ウインドウを開き、ソースコードをダウンロードしたい場所に移動した後に、コマンド `git clone https://github.com/payara/Payara.git` を実行します。
 
-This will download the Payara source code, and initialise git, in a directory called _Payara_.
+これで Payara のソースコードがダウンロードされ、git が初期化され、_Payara_ というディレクトリに格納されます。
 
-## Building Payara
+## Payara のビルド
+Git Bash またはターミナルから _Payara_ ディレクトリに移動し、以下のコマンドを実行します。
 
-With your Git Bash or terminal window, navigate into the downloaded _Payara_ directory, and run:
-
-```Shell
+```
 mvn clean install
 ```
 
-This will build Payara and run the integrated GlassFish unit tests. To save a bit of time, you can skip these tests by appending the _skipTests_ flag to the install command like so:
+このままでは Payara と GlassFish の単体テストが実行されてしまいます。時間を節約するため、コマンドラインから skipTest フラグを指定しておくとよいでしょう。
 
-```Shell
+```
 mvn clean install -DskipTests
 ```
-
-## Building Payara Micro
-
-To save some time on the main build Payara Micro is not automatically built from the top level maven project. To build Payara Micro you must previously build the full Payara as described above. Once that has been built
-
-```Shell
-cd appserver/extras/embedded/payara-micro
-mvn clean install -DskipTests
-```
-
-After the build has completed the Payara Micro jar is in the target directory.

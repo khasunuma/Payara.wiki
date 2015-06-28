@@ -1,6 +1,6 @@
 [**Home**](Home) > [**Build Instructions**](Build-Instructions)
 
-[Prerequisites](#prerequisites)  
-[Configuring Maven](#configuring-maven)  
-[Getting the Source Code](#getting-the-source-code)  
-[Building Payara](#building-payara)  
+[事前準備](#事前準備)  
+[Maven の構成](#Maven-の構成)  
+[ソースコードの取得](#ソースコードの取得)  
+[Payara のビルド](#Payara-のビルド)  

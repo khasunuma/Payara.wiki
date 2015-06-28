@@ -1,13 +1,13 @@
 ![Payara Logo](https://s3-eu-west-1.amazonaws.com/payara.co/Fish-alone.jpg)
 
-## Welcome to the Payara Wiki Documentation page
-This page is the root page for documentation of the current Payara Server release.  
+## Payara Wiki の Documentation ページへようこそ!
+このページは、現行リリースの Payara Server のドキュメントのルートです。
 
-Click on any of the page links below or in the sidebar to navigate through the documentation.  
+以下のページリンク、またはサイドバーをクリックして、それぞれのドキュメントに移動します。
 
-For the documentation pertaining to previous releases of Payara Server, see [here](Previous-Releases).
+以前のリリースの Payara Server に付属のドキュメントについては、[こちら](Previous-Releases) をご覧ください。
 
-## Current Release
+## 現行リリース
 
 ### Payara 4.1.152.1
 * [Patch Notes](Patch-Notes-(Payara-4.1.152.1))
@@ -15,4 +15,4 @@ For the documentation pertaining to previous releases of Payara Server, see [her
 * [JBatch](JBatch-(Payara-4.1.152.1))  
 * [Payara Micro](Payara-Micro-(Payara-4.1.152.1))  
 
-## [**Previous Releases**](Previous-Releases)  
+## [**以前のリリース**](Previous-Releases)  

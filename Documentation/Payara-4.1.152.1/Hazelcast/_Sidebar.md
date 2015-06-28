@@ -1,7 +1,7 @@
-[**Home**](Home) > [**Documentation**](Documentation) > [**Payara 4.1.152.1**](Documentation#payara-411521) > [**Hazelcast**](Hazelcast-(Payara-4.1.152.1))
+[**Home**](https://github.com/khasunuma/Payara/wiki)
 
-**Payara 4.1.152.1**  
-[Patch Notes](Patch-Notes-(Payara-4.1.152.1))  
-[Hazelcast](Hazelcast-(Payara-4.1.152.1))  
-[JBatch](JBatch-(Payara-4.1.152.1))  
-[Payara Micro](Payara-Micro-(Payara-4.1.152.1))  
+[**Build Instructions**](https://github.com/khasunuma/Payara/wiki/Build-Instructions)
+
+[**Documentation**](https://github.com/khasunuma/Payara/wiki/Documentation)
+
+[**General Information**](https://github.com/khasunuma/Payara/wiki/General-Info)
