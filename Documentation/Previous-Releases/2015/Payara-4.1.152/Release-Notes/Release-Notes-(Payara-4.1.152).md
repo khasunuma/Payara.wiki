@@ -1,16 +1,16 @@
-# 今回のリリースのハイライト
-これまでのリリースに含まれていた payara-embedded-nucleus ディストリビューションは、Payara Micro に置き換えられました。Payara Micro は軽量のディストリビューションで、Hazelcase 連携が既定で有効となっており、automatic web session clustering  と JCache が使用可能です。  
+# Release Highlights
+The payara-embedded-nucleus distribution has been replaced by the Payara Micro distribution. This is a light-weight distribution that has Hazelcast integrated to allow for automatic web session clustering and JCache distribution.  
 
-私達は Payara domain template を新たに作成しました。これにはいくつかの最適化が行われています。
-* PermGen Size の値を 512m に拡大 (既定 192m)
-* Xmx の値を 1024m (既定 512m)
-* Felix OSGI パラメータの削除
-* HTTP スレッド・プールのサイズを 50 に拡大 (既定 5)
-* JVM option –client を –server に変更 (この変更は domain1 にも反映)
-* JVM option にクライアントからの TLS 接続要求を拒否するように追加設定
+We have also added a separate Payara domain template, which has a few optimisations:
+* Increased PermGen Size of 512m (previously 192m)
+* Increased Xmx value of 1024m (previously 512m)
+* Removed Felix OSGI parameters
+* Increased HTTP thread pool size of 50 (previously 5)
+* Changed the JVM option –client to –server (this has been done for both domain templates)
+* Added the JVM option to reject client initiated TLS renegotiation
 
-# モジュールのアップデート
-このセクションでは 4.1.151 からの変更点を記載。
+# Updated Modules
+This section details the modules that have been updated since the last release (4.1.151).
 * Hazelcast 3.4.2
 * EclipseLink 2.6 (Payara Patched)
 * Weld 2.10.SP1
@@ -28,8 +28,8 @@
 * Tyrus 1.10
 * Shoal 1.7.0-M1 (Payara Patched)
 
-# 機能追加
-このセクションでは GitHub Issues で emhancements とマークしたものについて対応。
+# Enhancements
+This section details the GitHub issues marked as enhancements that have been implemented for this release.
 * 72 – Create fix for GLASSFISH-21236 (JDK 9 Support)
 * 154 - Payara #154 - Removed the Classloader hack for older Hazelcast versions
 * 166 – Upgrade EclipseLink to the latest
@@ -44,9 +44,8 @@
 * 234 – Upgrade Weld to 2.2.10.Final or newer
 * 259 - Ensure key system properties are set by Payara Micro
 
-# 問題の解決
-この節では GitHub Issues で bug とマークされたもののうち、このリリースで修正したものを列挙する。
-
+# Fixed Issues
+This section details the GitHub issues marked as bugs that have been fixed for this release.
 * 138 – Verify Symbolic link checking in Payara
 * 139 – Fix exception handling code in com.sun.enterprise.util.io.FileUtils.java
 * 191 – Payara Embedded Web Profile does not contain Hazelcast

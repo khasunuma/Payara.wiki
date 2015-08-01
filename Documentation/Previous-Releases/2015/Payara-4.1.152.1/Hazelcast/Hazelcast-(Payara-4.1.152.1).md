@@ -1,78 +1,76 @@
-# 目次
-* [1. 概要](#1-overview)
-* [2. ドキュメント規約](#2-documentation-conventions)
-* [3. Hazelcast の有効化](#3-enabling-hazelcast)
-  * [3.1 Hazelcast を管理コンソールから有効にする](#31-enabling-hazelcast-through-the-admin-console)
-  * [3.2 Hazelcast を asadmin から有効にする](#32-enabling-hazelcast-using-asadmin)
-  * [3.3 Hazelcast の有効化設定を domain.xml に記述する](#33-enabling-hazelcast-in-the-domainxml-file)
-* [4. Hazelcast の構成](#4-configuring-hazelcast)
-  * [4.1 Hazelcast を管理コンソールで構成する](#41-configuring-hazelcast-with-the-admin-console)
-  * [4.2 Hazelcast を asadmin で構成する](#42-configuring-hazelcast-using-asadmin)
-  * [4.3 Hazelcast の構成を domain.xml に記述する](#43-configuring-hazelcast-in-the-domainxml-file)
-* [5. Hazelcast アプリケーションから使用する](#5-using-hazelcast-in-your-applications)
+# Contents
+* [1. Overview](#1-overview)
+* [2. Documentation Conventions](#2-documentation-conventions)
+* [3. Enabling Hazelcast](#3-enabling-hazelcast)
+  * [3.1 Enabling Hazelcast through the Admin Console](#31-enabling-hazelcast-through-the-admin-console)
+  * [3.2 Enabling Hazelcast using Asadmin](#32-enabling-hazelcast-using-asadmin)
+  * [3.3 Enabling Hazelcast in the domain.xml file](#33-enabling-hazelcast-in-the-domainxml-file)
+* [4. Configuring Hazelcast](#4-configuring-hazelcast)
+  * [4.1 Configuring Hazelcast with the Admin Console](#41-configuring-hazelcast-with-the-admin-console)
+  * [4.2 Configuring Hazelcast using Asadmin](#42-configuring-hazelcast-using-asadmin)
+  * [4.3 Configuring Hazelcast in the domain.xml file](#43-configuring-hazelcast-in-the-domainxml-file)
+* [5. Using Hazelcast in your applications](#5-using-hazelcast-in-your-applications)
   * [5.1 Accessing the JNDI registered Hazelcast Instance](#51-accessing-the-jndi-registered-hazelcast-instance)
-  * [5.2 Accessing the JSR107 Caching Provider and Cache Manager](#52-accessing-the-jsr107-caching-provider-and-cache-manager)
-    * [5.2.1 アノテーションを使用する場合](#521-using-annotations)
-* [6. Hazelcast を Web または EJB コンテナの永続化に使用する](#6-using-hazelcast-for-the-web-and-ejb-container-persistence)
-  * [6.1 管理コンソールを用いて Hazelcast を永続化プロバイダとして設定する](#61-setting-hazelcast-as-the-persistence-provider-through-the-admin-console)
-    * [6.1.1 Web コンテナの場合](#611-for-the-web-container)
-    * [6.1.2 EJB コンテナの場合](#612-for-the-ejb-container)
-  * [6.2 asadmin を用いて Hazelcast を永続化プロバイダとして設定する](#62-setting-hazelcast-as-the-persistence-provider-using-asadmin)
-    * [6.2.1 Web コンテナの場合](#621-for-the-web-container)
-    * [6.2.2 EJB コンテナの場合](#622-for-the-ejb-container)
-  * [6.3 Hazelcast の構成を domain.xml に記述して永続化プロバイダとして設定する](#63-setting-hazelcast-as-the-persistence-provider-in-the-domainxml-file)
-    * [6.3.1 Web コンテナの場合](#631-for-the-web-container)
-    * [6.3.2 EJB コンテナの場合](#632-for-the-ejb-container)
-* [7. asadmin コマンド](#7-asadmin-commands)
+* [6. Using Hazelcast for Web and EJB container Persistence](#6-using-hazelcast-for-the-web-and-ejb-container-persistence)
+  * [6.1 Setting Hazelcast as the Persistence Provider through the Admin Console](#61-setting-hazelcast-as-the-persistence-provider-through-the-admin-console)
+    * [6.1.1 For the Web Container](#611-for-the-web-container)
+    * [6.1.2 For the EJB Container](#612-for-the-ejb-container)
+  * [6.2 Setting Hazelcast as the Persistence Provider using Asadmin](#62-setting-hazelcast-as-the-persistence-provider-using-asadmin)
+    * [6.2.1 For the Web Container](#621-for-the-web-container)
+    * [6.2.2 For the EJB Container](#622-for-the-ejb-container)
+  * [6.3 Setting Hazelcast as the Persistence Provider in the domain.xml file](#63-setting-hazelcast-as-the-persistence-provider-in-the-domainxml-file)
+    * [6.3.1 For the Web Container](#631-for-the-web-container)
+    * [6.3.2 For the EJB Container](#632-for-the-ejb-container)
+* [7. Asadmin Commands](#7-asadmin-commands)
   * [7.1 set-hazelcast-configuration](#71-set-hazelcast-configuration)
   * [7.2 get-hazelcast-configuration](#72-get-hazelcast-configuration)
   * [7.3 list-hazelcast-members](#73-list-hazelcast-members)
   * [7.4 restart-hazelcast](#74-restart-hazelcast)
 
-# <a name="1-overview"> 1. 概要
-このページでは、Payara 4.1.152.1 で Hazelcast の機能を利用するための方法を説明します。
-Hazelcast はインメモリ・データ・グリッド製品で、Payara Server の Web および EJB のセッション永続化と、JSR107 (JCache) の実装を提供します。
+# 1. Overview
+This page covers how to use the Hazelcast functionality in Payara 4.1.152.1.  
+Hazelcast is an In-Memory Data Grid, providing Web and EJB session persistence, and implementing JSR107 (JCache) in Payara Server.
 
-# <a name="2-documentation-conventions"> 2. ドキュメント規約
-_${Product-Root}_ - Payara Server ディレクトリのルートで、Payara をインストールした場所への参照となります。<br>
-_${Domain}_ - Payara domain 名への参照です。<br>
-_${Target}_ - インスタンス名またはクラスタ名への参照です。<br>
-`...` - 実際のファイルまたはプログラムで説明に関係のない部分を省略していることを意味します。<br>
-_${Cluster-Config}_ - クラスタ構成名への参照です。
+# 2. Documentation Conventions
+_${Product-Root}_ - This is the root of the Payara server directory, referring to where you have Payara installed.  
+_${Domain}_ - This refers to the name of your Payara domain.  
+_${Target}_ - This refers to the name of an instance or cluster.  
+`...` - Denotes a skipping of unrelated code that would be present in the actual file or program.  
+_${Cluster-Config}_ - This refers to the name of a cluster configuration.
 
-# <a name="3-enabling-hazelcast"> 3. Hazelcast の有効化
-Payara の既定のドメイン構成では、Hazelcast は有効化されていません。これを有効化するためには、管理コンソール、_asadmin_ コマンド、あるいは _domain.xml_ ファイルの編集を用います。
+# 3. Enabling Hazelcast
+In the default domain configuration of Payara, Hazelcast is not enabled. It can be enabled either through the Admin Console, using a command line _asadmin_ command, or through editing the _domain.xml_ file.
 
-## <a name="31-enabling-hazelcast-through-the-admin-console"> 3.1 Hazelcast を管理コンソールから有効にする
-管理コンソールからの手順は以下の通りです:
-* クラスタ、スタンドアロン・インスタンスまたは管理サーバ (_server_) をクリックして、クラスタまたはインスタンスの _General Information_ ページを開きます。
-* _Hazelcast_ タブをクリックし、_Hazelcast 構成_ ページを開きます。
-* _有効_ ボックスをチェックし、変更を保存します。
+## 3.1 Enabling Hazelcast through the Admin Console
+From the Admin Console home:
+* Click on the cluster, standalone instance, or Admin Server instance (_server_) to load the _General Information_ page of the cluster or instance.
+* Click on the _Hazelcast_ tab to see the _Hazelcast Configuration_ page.
+* Check the _Enabled_ box, and save your changes   
 
-## <a name="32-enabling-hazelcast-using-asadmin"> 3.2 Hazelcast を asadmin から有効にする
-Hazelcast を有効化あるいは無効化するためには、asadmin の _set-hazelcast-configuration_ コマンドを使用する必要があります。このコマンドは Hazelcast を構成するためにも使用します。詳細については [こちら](#42-configuring-hazelcast-using-asadmin) を参照してください。
-このコマンドを実行するには、管理サーバが動作しており、ポート 4848 をリスンしている必要があります (asadmin のユーティリティ・オプション _--port_ で異なるポートを指定している場合を除く)。
+## 3.2 Enabling Hazelcast using Asadmin
+The _set-hazelcast-configuration_ asadmin command requires you to specify whether or not Hazelcast is enabled each time you run it. This command is also used to configure Hazelcast, which will be covered [here](#42-configuring-hazelcast-using-asadmin).
+The command requires the Admin Server to be running, and will expect it to be listening on port 4848 unless specified differently with the _--port_ asadmin utility option.
 
 `asadmin set-hazelcast-configuration --enabled=true`
 
-特にターゲットを指定しない場合、このコマンドは管理サーバインスタンス上で Hazelcast を有効にします。Hazelcast を他のインスタンスまたはクラスタで有効化するためには、以下のように _--target_ オプションを使用します:
+If no target is specified, the command will enable Hazelcast on the Admin Server instance. To enable Hazelcast on another instance or cluster, use the _--target_ option like so:
 
 `asadmin set-hazelcast-configuration --enabled=true --target=${Target}`
 
-asadmin コマンドの _dynamic_ オプションは既定では false となっています。そのため、Hazelcast をターゲットとなるインスタンスまたはクラスタを再起動させることなく有効にするためには、_--dynamic=true_ オプションを使用します:
+The _dynamic_ option of the asadmin command defaults to false, so to enable Hazelcast without requiring a restart of the target instance/cluster, use _--dynamic=true_:
 
 `asadmin set-hazelcast-configuration --enabled=true --dynamic=true` 
 
-## <a name="33-enabling-hazelcast-in-the-domain.xml-file"> Hazelcast の有効化設定を domain.xml に記述する
-* まず _domain.xml_ ファイルを任意のテキストエディタで開きます。_domain.xml_ は _${Product\_Root}/glassfish/domains/${Domain}/config/_ 以下にあります。 
-* _\<config\>_ タグ (e.g. 管理サーバでは _\<config name="server-config"\>_) 以下から _\<hazelcast-runtime-configuration\>_ タグを探します。その後、以下のように属性 _enabled="true"_ を追加します。  
+## 3.3 Enabling Hazelcast in the domain.xml file
+* Open up the _domain.xml_ file in your text editor of choice, it can be found under _${Product\_Root}/glassfish/domains/${Domain}/config/_  
+* Find the _\<hazelcast-runtime-configuration\>_ tag under the appropriate _\<config\>_ tag (e.g. _\<config name="server-config"\>_ for the Admin Server), and add _enabled="true"_ to it, like so:  
 `<hazelcast-runtime-configuration enabled="true"/>`
-  * 注 - もし、一度も起動したことがないドメインの _domain.xml_ を編集する時には、このタグはまだ存在せず、個別に追加しなければならないでしょう。
+  * Note - If you're editing the _domain.xml_ of a domain that has not been started at least once, this tag will not exist and you will have to add it in yourself
 
-# <a name="4-configuring-hazelcast"> 4. Hazelcast の構成
+# 4. Configuring Hazelcast
 Payara Server supports configuring Hazelcast through the Admin Console or _domain.xml_ file, or by using a Hazelcast configuration file. Using a Hazelcast configuration file will cause the settings in the Admin Console and _domain.xml_ file to be ignored, with any parameters not specified in the configuration file reverting to the Hazelcast defaults, even if they are specified in the Admin Console or _domain.xml_ (Note - the Hazelcast defaults are not necessarily the same as the Payara Hazelcast defaults).
 
-## <a name="41-configuring-hazelcast-with-the-admin-console"> 4.1 Hazelcast を管理コンソールで構成する
+## 4.1 Configuring Hazelcast with the Admin Console
 Navigate to the Hazelcast configuration page as detailed in [Enabling Hazelcast through the Admin Console](#31-enabling-hazelcast-through-the-admin-console):  
 * Click on the cluster, standalone instance, or Admin Server instance (_server_) to load the _General Information_ page of the cluster or instance.
 * Click on the _Hazelcast_ tab to see the _Hazelcast Configuration_ page.  
@@ -81,7 +79,7 @@ From here, the following configuration options are available to you (excluding t
 | Property                    | Description                                                                                                                          |
 |-----------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
 | Dynamic                     | Determines if the Hazelcast member embedded in Payara will be restarted to apply any changes made                               |
-| Override Configuration File | Specifies the Hazelcast configuration file to use. The path specified is relative to the domain config directory.               |
+| Override Configuration File | Specifies the Hazelcast configuration file to use. The path specified is relative to the domain config directory. If you are using a custom GlassFish server configuration for a cluster or standalone instance e.g. cluster-config then the hazelcast configuration file should be placed in the directory with the same name e.g. $domain_root/config/cluster-config. This will ensure it is replicated to the node during startup.                |
 | Start Port                  | Determines the port to start Hazelcast on. If this port is in use, Hazelcast will increment this port until it finds one it can use. |
 | Multicast Port              | The multicast port for communications in the Hazelcast cluster.                                                                     |
 | Multicast Group             | The multicast group for communications in the Hazelcast cluster.                                                                     |
@@ -89,26 +87,26 @@ From here, the following configuration options are available to you (excluding t
 
 Enter your required values, and click _Save_. Restarting the domain or instance/cluster is not necessary for any changes made to take effect.
 
-## <a name="42-configuring-hazelcast-using-asadmin"> 4.2 Hazelcast を asadmin で構成する
+## 4.2 Configuring Hazelcast using Asadmin
 As noted in the [Enabling Hazelcast using Asadmin](#32-enabling-hazelcast-using-asadmin) section, the _set-hazelcast_configuration_ asadmin command is used to both enable/disable Hazelcast, and to configure it. You can pass the _--help_ option to the command to see usage instructions in your terminal. The available configuration options can be found [here](#71-set-hazelcast-configuration).
 
 The following example demonstrates setting all of the options on a cluster called _cluster1_:
   
 `asadmin set-hazelcast-configuration --enabled=true --target=cluster1 --dynamic=true -f hazelcast-config.xml --startport=5902 -g 224.2.2.3 --multicastport=6666 -j payara/Hazelcast`  
 
-## <a name="43-configuring-hazelcast-in-the-_domain.xml_-file"> 4.3 Hazelcast の構成を _domain.xml_ に記述する
-* _domain.xml_ ファイルを任意のエディタで開き、_${Product\_Root}/glassfish/domains/${Domain}/config/_ 以下を探します。  
-* _\<config\>_ (e.g. _\<config name="server-config"\>_ for the Admin Server) タグ以下から _\<hazelcast-runtime-configuration\>_ タグを探し、下記のプロパティのうち必要なものを 1 つまたは複数追加します。
+## 4.3 Configuring Hazelcast in the _domain.xml_ file
+* Open up the _domain.xml_ file in your text editor of choice, it can be found under _${Product\_Root}/glassfish/domains/${Domain}/config/_  
+* Find the _\<hazelcast-runtime-configuration\>_ tag under the appropriate _\<config\>_ tag (e.g. _\<config name="server-config"\>_ for the Admin Server), and add one or more of the following properties to it as required:
 
-| プロパティ                    | 管理コンソールの表記         | 説明                                                                                                                          |
+| Property                     | Admin Console Equivalent    | Description                                                                                                                          |
 |------------------------------|-----------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
-| hazelcast-configuration-file | Override Configuration File | 使用する Hazelcast 構成ファイルを指定します。パスはドメイン構成ディレクトリからの相対パスである必要があります。               |
-| start-port                   | Start Port                  | Hazelcast の開始ポートを指定します。もしポートが使用中の場合は、利用可能なポートが見つかるまでポート番号をインクリメントします。 |
-| multicast-group              | Multicast Group             | Hazelcast クラスタ内の通信で使用するマルチキャスト・グループ (アドレス) です。                                                                    |
-| multicast-port               | Multicast Port              | Hazelcast クラスタ内の通信で使用するマルチキャスト・ポートです。                                                                |
-| jndi-name                    | JNDI Name                   | Hazelcast のインスタンスをバインドする JNDI 名です。                                                                                     |
+| hazelcast-configuration-file | Override Configuration File | Specifies the Hazelcast configuration file to use. The path specified must be relative to the domain config directory.               |
+| start-port                   | Start Port                  | Determines the port to start Hazelcast on. If this port it in use, Hazelcast will increment this port until it finds one it can use. |
+| multicast-group              | Multicast Group             | The multicast group for communications in the Hazelcast cluster.                                                                     |
+| multicast-port               | Multicast Port              | The multicast port for group communications in the Hazelcast cluster.                                                                |
+| jndi-name                    | JNDI Name                   | The JNDI name to bind the Hazelcast instance to.                                                                                     |
 
-各プロパティの構成例についてはこちらの例をご覧ください。
+See here for an example configuration demonstrating each property:
 
 ```XML
 <config name="server-config">
@@ -118,13 +116,13 @@ The following example demonstrates setting all of the options on a cluster calle
 </config>
 ```
 
-# <a name="5-using-hazelcast-in-your-applications"> 5. Hazelcast アプリケーションから使用する
-以下のセクションでは、Payara に埋め込まれた Hazelcast をアプリケーション内で使用する方法の詳細について説明します。
+# 5. Using Hazelcast in your Applications
+The following sections will detail how to use the Hazelcast embedded in Payara within your code.  
 
-## <a name="51-accessing-the-JNDI-registered-Hazelcast-instance"> JNDI に登録された Hazelcast インスタンスにアクセスする
-既定では、Hazelcast インスタンスの JNDI 名は _payara/Hazelcast_ になっています。ただし、この値は [section 4](#4-configuring-hazelcast) で示した方法により変更することも可能です。
+## 5.1 Accessing the JNDI registered Hazelcast instance
+By default, the JNDI name of the hazelcast instance is _payara/Hazelcast_, though this can be altered as detailed in [section 4](#4-configuring-hazelcast).  
 
-まず、(Hazelcast を使用する) Java クラスで以下のパッケージをインポートします:
+You will need to import the following packages into your Java class:  
 
 ```Java
 import com.hazelcast.core.HazelcastInstance;
@@ -132,7 +130,7 @@ import javax.naming.Context;
 import javax.naming.InitialContext;
 ```
 
-Hazelcast のパッケージをインポートするためには、プロジェクトの _pom.xml_ ファイル (Maven プロジェクトの場合) に Payara の Hazelcast パッケージの依存関係を追加するか、あるいは環境に合わせて Hazelcast の JAR をプロジェクトの依存関係に設定する必要があります (Maven 以外のプロジェクトの場合)。Payara の Hazelcast パッケージを POM の依存関係に追加するには、POM　に以下の依存関係を追加してください。
+To import the Hazelcast package, you will need to set the Payara Hazelcast package as a dependency in the project _pom.xml_ file (for Maven projects), or for you to set the Hazelcast JAR as a project dependency (if using a non-Maven based project). To add the Payara Hazelcast package as a dependency in a pom, enter the following in the dependencies section of your pom:  
 
 ```Maven_POM
 <dependency>
@@ -155,66 +153,40 @@ HazelcastInstance instance = (HazelcastInstace) ctx.lookup("payara/Hazelcast");
 
 You will have to wrap this in a try-catch clause, or throw the _Naming Exception_ that this could generate.  
 
-## <a name="52-accessing-the-jsr107-caching-provider-and-cache-manager"> JSR107 Caching Provider and Cache Manager にアクセスする
-To create a Cache, you will need a _CachingProvider_ and _CacheManager_. The embedded Hazelcast member in Payara has a _CachingProvider_ and _CacheManager_ registered to JNDI, so you do not have to create your own. To access them, import the following classes and initialise two variables like so:
-
-```Java
-import javax.cache.spi.CachingProvider;
-import javax.cache.CacheManager;
-...
-Context ctx = new InitialContext();
-CachingProvider provider = (CachingProvider) ctx.lookup("payara/CachingProvider");
-CacheManager manager = (CacheManager) ctx.lookup("payara/CacheManager");
-```
-
-### <a name="521-using-annotations"> 5.2.1 アノテーションを使用する
-You can also use Java annotations to access and use the _CachingProvider_ and _CacheManager_ embedded in Payara. Inject them into your application with CDI (note, your war or jar must be an implicit or explicit bean archive i.e. contains a CDI Bean with a bean defining annotation, an EJB Session Bean or a beans.xml file):
-
-```Java
-import javax.cache.CacheManager;
-import javax.cache.spi.CachingProvider;
-import javax.inject.Inject;
-...
-@Inject 
-CacheManager manager;
-@Inject
-CachingProvider provider;
-```
-
-# <a name="6-using-hazelcast-for-the-web-and-ejb-container-persistence"> 6. Hazelcast を Web または EJB コンテナの永続化に使用する
+# 6. Using Hazelcast for the Web and EJB Container Persistence
 You can use Hazelcast as the persistence provider for the Web and EJB Container in a cluster. Hazelcast must be enabled for this to work, which is detailed in [section 3](#3-enabling-hazelcast) (Note, even if Hazelcast is not enabled, you will still be able to select Hazelcast as the persistence provider; the persistence will fail in these circumstances).  
 
-## <a name="61-setting-hazelcast-as-the-persistence-provider-through-the-admin-console"> 6.1 管理コンソールを用いて Hazelcast を永続化プロバイダとして設定する
-Hazelcast を永続化プロバイダとして使用したい場合は、左側のパネルの構成以下でクラスタ構成を展開し、さらに _Availability Service_ をクリックします。
+## 6.1 Setting Hazelcast as the Persistence provider through the Admin Console
+In the left hand panel, under Configurations, expand the configuration of the cluster you wish to set Hazelcast as the persistence provider for, and click on _Availability Service_.  
 
-### <a name="611-for-the-web-container"> 6.1.1 Web コンテナの場合
-Hazelcast を Web コンテナの永続化プロバイダとして設定するには、以下の手順を実行します:
-* _Web Container Availability_ タブに移動します。
-* _永続化形式_ ドロップダウン・メニューを展開し、_hazelcast_ を選択します。
-* 変更を保存します。
+### 6.1.1 For the Web Container
+To set Hazelcast as the persistence provider of the Web Container:  
+* Navigate to the _Web Container Availability_ tab
+* Expand the _Persistence Type_ drop-down menu, and select _hazelcast_
+* Save your changes
 
-### <a name="612-for-the-ejb-container"> 6.1.2 EJB コンテナの場合
-Hazelcast を EJB コンテナの永続化プロバイダとして設定するには、以下の手順を実行します:
-* _EJB Container Availability_ タブに移動します。
-* _HA 永続化形式_ ドロップダウン・メニューを展開し、_hazelcast_ を選択します。
-* 変更を保存します。
+### 6.1.2 For the EJB Container
+To set Hazelcast as the persistence provider of the EJB Container:  
+* Navigate to the _EJB Container Availability_ tab
+* Expand the _HA Persistence Type_ drop-down menu, and select _hazelcast_
+* Save your changes
 
-## <a name="62-setting-hazelcast-as-the-persistence-provider-using-asadmin"> 6.2 asadmin を用いて Hazelcast を永続化プロバイダとして設定する
-_asadmin_ を用いて永続化プロバイダを構成するには、_set_ コマンドを使用する必要があります。
+## 6.2 Setting Hazelcast as the Persistence provider using Asadmin
+To configure the persistence provider with _asadmin_, you have to use the _set_ command.
 
-### <a name="621-for-the-web-container"> 6.2.1 Web コンテナの場合
-Hazelcast に Web コンテナの永続化プロバイダを構成するには、以下のコマンドを実行します。
+### 6.2.1 For the Web Container
+To set Hazelcast as the persistence provider of the Web Container, run:
 `asadmin set ${Cluster-Config}.availability-service.web-container-availability.persistence-type=hazelcast`
 
-### <a name="622-for-the-ejb-container"> 6.2.2 EJB コンテナの場合
-Hazelcast に EJB コンテナの永続化プロバイダを構成するには、以下のコマンドを実行します。
+### 6.2.2 For the EJB Container
+To set Hazelcast as the persistence provider of the EJB Container, run:
 `asadmin set ${Cluster-Config}.availability-service.ejb-container-availability.sfsb-ha-persistence-type=hazelcast`
 
-## <a name="63-setting-hazelcast-as-the-persistence-provider-in-the-domain.xml-file"> 6.3 Hazelcast の構成を domain.xml に記述して永続化プロバイダとして設定する
-_domain.xml_ ファイル経由で永続化プロバイダを構成するには、クラスタ構成の _availability-service_ 設定を編集する必要があります。
+## 6.3 Setting Hazelcast as the Persistence provider in the domain.xml file
+Configuring the persistence provider via the _domain.xml_ file requires editing the _availability-service_ settings of a cluster configuration.
 
-### <a name="631-for-the-web-container"> 6.3.1 Web コンテナの場合
-Hazelcast を Web コンテナの永続化プロバイダとして設定します。_domain.xml_ は下記のように編集します。
+### 6.3.1 For the Web Container
+To set Hazelcast as the persistence provider of the web container, edit _domain.xml_ as follows:  
 
 ```XML
 <config name="${Cluster-Config}">
@@ -228,8 +200,8 @@ Hazelcast を Web コンテナの永続化プロバイダとして設定しま�
 </config>
 ```
 
-### <a name="632-for-the-ejb-container"> 6.3.2 EJB コンテナの場合
-Hazelcast を EJB コンテナの永続化プロバイダとして設定します。_domain.xml_ は下記のように編集します。
+### 6.3.2 For the EJB Container
+To set Hazelcast as the persistence provider of the web container, edit _domain.xml_ as follows:  
 
 ```XML
 <config name="${Cluster-Config}">
@@ -243,51 +215,51 @@ Hazelcast を EJB コンテナの永続化プロバイダとして設定しま�
 </config>
 ```
 
-# 7. <a name="7-asadmin-commands"> 7. asadmin コマンド
+# 7. Asadmin Commands
 
-## <a name="71-set-hazelcast-configuration"> 7.1 set-hazelcast-configuration
-埋め込み Hazelcast メンバーの有効化または無効化を行います。このコマンドを実行するには管理サーバーが動作している必要があります。
+## 7.1 set-hazelcast-configuration
+Enables/Disables and configures the embedded Hazelcast member. This command requires the Admin Server to be running.
 
-| オプション | ショートカット | 説明 | 既定値 | 必須 |
+| Option | Shortcut | Description | Default | Mandatory |
 |------------------------------|----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------|-----------|
-| --enabled |  | 埋め込み Hazelcast メンバーの有効または無効のいずれかを設定する (false: 無効)。 | false | Yes |
-| --target |  | 構成対象のインスタンスまたはクラスタ | server | No |
-| --dynamic |  | 埋め込み Hazelcast メンバーの動的な停止および起動の有効化または無効化 | false | No |
-| --hazelcastconfigurationfile | -f | 使用する Hazelcast 構成ファイル。パスはドメイン構成ディレクトリからの相対パス (_${Product\-Root}/glassfish/domains/${Domain}/config/_) で指定する。このオプションが有効な Hazelcast 構成ファイルを指し示す場合は、他のすべての設定項目の値は無視される。Hazelcast 構成ファイルにて指定されないオプションが存在する場合には Hazelcast の既定値が使用される。 | hazelcast-config.xml | No |
-| --startport |  | Hazelcast 起動時のポート。このポートが使用中の場合、有効なポートが見つかるまでポート番号をインクリメントする。 | 5900 | No |
-| --multicastgroup | -g | Hazelcast インスタンス内の通信で使用されるマルチキャスト・グループ (アドレス)。 | 224.2.2.3 | No |
-| --multicastport |  | Hazelcast インスタンス内の通信で使用されるマルチキャスト・ポート。 | 54327 | No |
-| --jndiname | -j | Hazelcast インスタンスがバインドされる JNDI 名。 | payara/Hazelcast | No |
+| --enabled |  | Determines whether or not the embedded Hazelcast member is enabled or disabled. | false | Yes |
+| --target |  | The instance or cluster to configure. | server | No |
+| --dynamic |  | Enable or disable dynamic stopping and starting of the embedded Hazelcast member. | false | No |
+| --hazelcastconfigurationfile | -f | The Hazelcast configuration file to use. The path is relative to domain config directory (_${Product\-Root}/glassfish/domains/${Domain}/config/_). Using this option to point to a valid Hazelcast configuration file will cause all other options set to be ignored. Any options not specified in the Hazelcast configuration file will revert to the Hazelcast defaults. | hazelcast-config.xml | No |
+| --startport |  | The port to run Hazelcast on. If this port is busy, the port specified will be incremented until a valid port is found. | 5900 | No |
+| --multicastgroup | -g | The multicast group for communications in the Hazelcast instance. | 224.2.2.3 | No |
+| --multicastport |  | The multicast port for communications in the Hazelcast instance. | 54327 | No |
+| --jndiname | -j | The JNDI name to bind the Hazelcast instance to. | payara/Hazelcast | No |
 
-例:  
+Example:  
 `asadmin set-hazelcast-configuration --enabled=true --target=cluster1 --dynamic=true -f hazelcast-config.xml --startport=5902 -g 224.2.2.3 --multicastport=6666 -j payara/Hazelcast`
 
-## <a name="72-get-hazelcast-configuration"> 7.2 get-hazelcast-configuration
-埋め込み Hazelcast メンバーの構成を取得します。このコマンドを実行するには管理サーバーが動作している必要があります。
+## 7.2 get-hazelcast-configuration
+Gets the configuration settings of the embedded Hazelcast member. This command requires the Admin Server to be running.
 
-| オプション | ショートカット | 説明 | 既定値 | 必須 |
+| Option | Shortcut | Description | Default | Mandatory |
 |----------|----------|----------------------------------------------------------------|---------|-----------|
-| --target |  | Hazelcast 構成を取得するインスタンスまたはクラスタ。 | server | No |
+| --target |  | The instance or cluster to get the Hazelcast configuration of. | server | No |
 
 Example:  
 `asadmin get-hazelcast-configuration --target=server`
 
-## 7.3 <a name="73-list-hazelcast-members"> list-hazelcast-members
-アクティブな Hazelcast インスタンスとクラスタを一覧表示します。このコマンドを実行するには管理サーバーが動作している必要があります。
+## 7.3 list-hazelcast-members
+Lists the active Hazelcast instances and their clustering. This command requires the Admin Server to be running.
 
-| オプション | ショートカット | 説明 | 既定値 | 必須 |
+| Option | Shortcut | Description | Default | Mandatory |
 |----------|----------|----------------------------------------------------------------|---------|-----------|
-| --target |  | Hazelcast 構成を取得するインスタンスまたはクラスタ。 | server | No |
+| --target |  | The instance or cluster to get the Hazelcast configuration of. | server | No |
 
-例:  
+Example:  
 `asadmin list-hazelcast-members --target=server`
 
-## <a name="74-restart-hazelcast"> 7.4 restart-hazelcast
-サーバーまたはクラスタに設定された Hazelcast インスタンスを再起動します。このコマンドを実行するには管理サーバーが動作している必要があります。
+## 7.4 restart-hazelcast
+Restarts the Hazelcast instances attached to a server or cluster. This command requires the Admin Server to be running.
 
-| オプション | ショートカット | 説明 | 既定値 | 必須 |
+| Option | Shortcut | Description | Default | Mandatory |
 |----------|----------|----------------------------------------------------------------|---------|-----------|
-| --target |  | Hazelcast 構成を取得するインスタンスまたはクラスタ。 | server | No |
+| --target |  | The instance or cluster to get the Hazelcast configuration of. | server | No |
 
-例:  
+Example:  
 `asadmin restart-hazelcast --target=server`

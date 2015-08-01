@@ -11,8 +11,6 @@
   * [4.3 Configuring Hazelcast in the domain.xml file](#43-configuring-hazelcast-in-the-domainxml-file)
 * [5. Using Hazelcast in your applications](#5-using-hazelcast-in-your-applications)
   * [5.1 Accessing the JNDI registered Hazelcast Instance](#51-accessing-the-jndi-registered-hazelcast-instance)
-  * [5.2 Accessing the JSR107 Caching Provider and Cache Manager](#52-accessing-the-jsr107-caching-provider-and-cache-manager)
-    * [5.2.1 Using Annotations](#521-using-annotations)
 * [6. Using Hazelcast for Web and EJB container Persistence](#6-using-hazelcast-for-the-web-and-ejb-container-persistence)
   * [6.1 Setting Hazelcast as the Persistence Provider through the Admin Console](#61-setting-hazelcast-as-the-persistence-provider-through-the-admin-console)
     * [6.1.1 For the Web Container](#611-for-the-web-container)
@@ -154,32 +152,6 @@ HazelcastInstance instance = (HazelcastInstace) ctx.lookup("payara/Hazelcast");
 ``` 
         
 You will have to wrap this in a try-catch clause, or throw the _Naming Exception_ that this could generate.  
-
-## 5.2 Accessing the JSR107 Caching Provider and Cache Manager
-To create a Cache, you will need a _CachingProvider_ and _CacheManager_. The embedded Hazelcast member in Payara has a _CachingProvider_ and _CacheManager_ registered to JNDI, so you do not have to create your own. To access them, import the following classes and initialise two variables like so:
-
-```Java
-import javax.cache.spi.CachingProvider;
-import javax.cache.CacheManager;
-...
-Context ctx = new InitialContext();
-CachingProvider provider = (CachingProvider) ctx.lookup("payara/CachingProvider");
-CacheManager manager = (CacheManager) ctx.lookup("payara/CacheManager");
-```
-    
-### 5.2.1 Using Annotations
-You can also use Java annotations to access and use the _CachingProvider_ and _CacheManager_ embedded in Payara. Inject them into your application with CDI (note, your war or jar must be an implicit or explicit bean archive i.e. contains a CDI Bean with a bean defining annotation, an EJB Session Bean or a beans.xml file):
-
-```Java
-import javax.cache.CacheManager;
-import javax.cache.spi.CachingProvider;
-import javax.inject.Inject;
-...
-@Inject 
-CacheManager manager;
-@Inject
-CachingProvider provider;
-```
 
 # 6. Using Hazelcast for the Web and EJB Container Persistence
 You can use Hazelcast as the persistence provider for the Web and EJB Container in a cluster. Hazelcast must be enabled for this to work, which is detailed in [section 3](#3-enabling-hazelcast) (Note, even if Hazelcast is not enabled, you will still be able to select Hazelcast as the persistence provider; the persistence will fail in these circumstances).  

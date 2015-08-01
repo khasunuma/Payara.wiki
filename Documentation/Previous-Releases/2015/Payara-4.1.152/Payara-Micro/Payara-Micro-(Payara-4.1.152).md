@@ -163,7 +163,7 @@ public class EmbeddedPayara
 You **cannot**, however, configure an instance any further once it has been started (with the `bootstrap()` method).
 
 ### 4.2.1 Deploying Multiple Applications Programmatically
-Similar to when deploying multple applications from the command line, you must use call the `addDeployment` or `addDeploymentFile` method for each application you wish to deploy.
+Similar to when deploying multiple applications from the command line, you must use call the `addDeployment` or `addDeploymentFile` method for each application you wish to deploy.
 
 For example, to deploy three applications:
 
@@ -177,7 +177,7 @@ public class EmbeddedPayara
     {
         PayaraMicro micro = PayaraMicro.getInstance();
         
-        micro.addDeployment("/home/user/example.war);
+        micro.addDeployment("/home/user/example.war");
         micro.addDeployment("/home/user/test.war");
         micro.addDeployment("/home/user/three.war");
         
@@ -357,7 +357,7 @@ HTTPS Port | Gets or sets the HTTPS port for the instance to bind to. A HTTPS po
 No Clustering | Gets or sets whether clustering is enabled or disabled for an instance. | `boolean isNoCluster()` | `PayaraMicro setNoCluster(boolean noCluster)` | _false_ | 
 
 ### 8.2.2 Operation Methods
-This section details the other methods of the Payara Micro API are needed for the operation of Payara Micro instances.
+This section details the other methods of the Payara Micro API that operate Payara Micro instances.
 
 #### 8.2.2.1 Deployment Methods
 This section details the methods used for the deployment of applications to Payara Micro instances.
