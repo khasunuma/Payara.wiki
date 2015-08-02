@@ -18,7 +18,7 @@ Payara の JSR 107 (JCache) 実装は Hazelcast です。
 # <a name="2-documentation-conventions"></a>2. ドキュメント規約
 このドキュメント全体で、パスの表現はすべて Unix/Linux ファイル・パス構造 (スラッシュ前置) を使用します。 
 
-# <a name="3-using-jcache-in-your-applications"></a>3. アプリケーションで JCache をしようするには
+# <a name="3-using-jcache-in-your-applications"></a>3. アプリケーションで JCache を使用するには
 以下のセクションでは JCache へのアクセス方法と使用方法をコードを交えて説明します。
 
 ## <a name="31-accessing-the-jsr107-caching-provider-and-cache-manager"></a>3.1 JSR 107 CachingProvider および CacheManager へのアクセス

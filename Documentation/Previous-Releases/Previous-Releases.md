@@ -1,9 +1,9 @@
 ![Payara Logo](https://s3-eu-west-1.amazonaws.com/payara.co/Fish-alone.jpg)
 
-## Welcome to the Payara Wiki Documentation page for Previous Releases
-This page is the root page for documentation pertaining to previous releases of Payara Server.  
+## Payara Wiki の Documentation ページ (過去のリリース) へようこそ!
+このページは、過去のリリースの Payara Server のドキュメントのルートです。
 
-Click on any of the page links below or in the sidebar to navigate through the documentation.  
+以下のリンクまたはサイドバーをクリックして、ドキュメントを参照してください。
 
 ### Payara 4.1.152.1
 * [パッチノート](Patch-Notes-(Payara-4.1.152.1))
