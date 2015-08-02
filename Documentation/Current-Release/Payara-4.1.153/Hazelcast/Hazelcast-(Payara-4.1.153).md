@@ -44,8 +44,8 @@ Payara のデフォルトのドメイン構成では、Hazelcast は有効にな
 ## <a name="31-enabling-hazelcast-through-the-admin-console"></a>3.1 管理コンソールによる Hazelcast の有効化
 管理コンソールのホームから以下の操作を行います:
 * クラスタ、スタンドアロン・インスタンスまたは管理サーバー・インスタンス (_server_) からクラスタまたはインスタンスの _一般情報_ ページを選択します。
-* _Hazelcast_ タブをクリックし、_Hazelcast Configuration_ ページを開きます。
-* _Enabled_ をチェックし、変更を保存します。   
+* _Hazelcast_ タブをクリックし、_Hazelcast 構成_ ページを開きます。
+* _有効_ をチェックし、変更を保存します。   
 
 ## <a name="32-enabling-hazelcast-using-asadmin"></a>3.2 asadmin を用いた Hazelcast の有効化
 asadmin の _set-hazelcast-configuration_ コマンドは Hazelcast が有効化されているかどうかに関わらず、起動時に必ず指定しなければなりません。このコマンドは Hazelcast の構成にも使用します。詳細は [こちら](#42-configuring-hazelcast-using-asadmin) で説明します。
@@ -73,20 +73,19 @@ Payara Server は管理コンソールまたは _domain.xml_ ファイル、あ�
 ## <a name="41-configuring-hazelcast-with-the-admin-console"></a>4.1 管理コンソールによる Hazelcast の構成
 Hazelcast configuration ページの詳細は [管理コンソールによる Hazelcast の有効化](#31-enabling-hazelcast-through-the-admin-console) を参照してください:  
 * クラスタ、スタンドアロン・インスタンスまたは管理サーバー・インスタンス (_server_) をクリックし、クラスタまたはインスタンスの _一般情報_ ページを表示します。
-* _Hazelcast_ タブをクリックし、_Hazelcast Configuration_ ページを表示します。 
-ここから、以下の構成オプションを使用することができます (上記の _Enabled_ プロパティを除きます):  
+* _Hazelcast_ タブをクリックし、_Hazelcast 構成_ ページを表示します。 
+ここから、以下の構成オプションを使用することができます (上記の _有効_ プロパティを除きます):  
 
-| プロパティ                    | 説明                                                                                                                          |
+| プロパティ                     | 説明                                                                                                                          |
 |-----------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
-| Dynamic                     | 必要であれば、Payara に埋め込まれた Hazelcast メンバーを起動または停止します。                               |
-| Override Configuration File | このページのすべての設定項目をオーバーライドする Hazelcast 構成ファイルのパス (ドメイン構成ディレクトリからの相対位置) です。これが設定された場合は以下の設定項目がすべて無視され、指定された構成ファイルから情報が取得されます。               |
-| Override Configuration File | 使用する Hazelcast 構成ファイルを指定します。パスはドメイン構成ディレクトリからの相対位置です。もし GlassFish のカスタム・サーバー構成をクラスタまたはスタンドアロン・インスタンスで使用していた場合 (例: cluster-config:)、Hazelcast 構成ファイルは同じ名前 (例: $domain_root/config/cluster-config) でディレクトリに配置されます。ノードのレプリケーションは起動時に行われます。                |
-| Start Port                  | Hazelcast がリスンする既定のポートです。有効なポートを検出するまで Hazelcast はこの番号をインクリメントします。 |
-| Multicast Port              | Hazelcast クラスタ内の通信で使用するポート番号です。                                                                     |
-| Multicast Group             | Hazelcast クラスタ内の通信で使用するマルチキャスト・グループ (アドレス) です。                                                                    |
-| JNDI Name                   | Hazelcast インスタンスにバインドする JNDI 名です。                                                                                    |
+| 動的                               | 必要であれば、Payara に埋め込まれた Hazelcast メンバーを起動または停止します。                               |
+| オーバーライドする構成ファイル | 使用する Hazelcast 構成ファイルを指定します。パスはドメイン構成ディレクトリからの相対位置です。もし GlassFish のカスタム・サーバー構成をクラスタまたはスタンドアロン・インスタンスで使用していた場合 (例: cluster-config:)、Hazelcast 構成ファイルは同じ名前 (例: $domain_root/config/cluster-config) でディレクトリに配置されます。ノードのレプリケーションは起動時に行われます。                |
+| 開始ポート                      | Hazelcast がリスンする既定のポートです。有効なポートを検出するまで Hazelcast はこの番号をインクリメントします。 |
+| マルチキャスト・ポート     | Hazelcast クラスタ内の通信で使用するポート番号です。                                                                     |
+| マルチキャスト・グループ  | Hazelcast クラスタ内の通信で使用するマルチキャスト・グループ (アドレス) です。                                                                    |
+| JNDI名                           | Hazelcast インスタンスにバインドする JNDI 名です。                                                                                    |
 
-必要な値を入力したら、 _Save_ をクリックします。いずれの項目も設定変更に伴うドメインまたはインスタンス/クラスタの再起動は不要です。
+必要な値を入力したら、 _保存_ をクリックします。いずれの項目も設定変更に伴うドメインまたはインスタンス/クラスタの再起動は不要です。
 
 ## <a name="42-configuring-hazelcast-using-asadmin"></a>4.2 asadmin を用いた Hazelcast の構成
 [asadmin を用いた Hazelcast の有効化](#32-enabling-hazelcast-using-asadmin) セクションで示した通り、asadmin の _set-hazelcast_configuration_ コマンドは Hazelcast の有効化/無効化双方と、Hazelcast の構成に使用します。コマンドに _--help_ オプションを渡して使用方法を端末上で参照することができます。有効な構成オプションを [こちら](#71-set-hazelcast-configuration) に示します。
@@ -101,11 +100,11 @@ Hazelcast configuration ページの詳細は [管理コンソールによる Ha
 
 | プロパティ                     | 管理コンソール上の表記    | 説明                                                                                                                          |
 |------------------------------|-----------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
-| hazelcast-configuration-file | Override Configuration File | 使用する Hazelcast 構成ファイルを指定します。パスはドメイン構成ディレクトリからの相対位置である必要があります。              |
-| start-port                   | Start Port                  | Hazelcast がリスンする既定のポートです。有効なポートを検出するまで Hazelcast はこの番号をインクリメントします。 |
-| multicast-group              | Multicast Group             | Hazelcast クラスタ内の通信で使用するマルチキャスト・グループ (アドレス) です。                                                                    |
-| multicast-port               | Multicast Port              | Hazelcast クラスタ内の通信で使用するポート番号です。                                                                |
-| jndi-name                    | JNDI Name                   | Hazelcast インスタンスにバインドする JNDI 名です。                                                                                     |
+| hazelcast-configuration-file | オーバーライドする構成ファイル | 使用する Hazelcast 構成ファイルを指定します。パスはドメイン構成ディレクトリからの相対位置である必要があります。              |
+| start-port                   | 開始ポート                  | Hazelcast がリスンする既定のポートです。有効なポートを検出するまで Hazelcast はこの番号をインクリメントします。 |
+| multicast-group              | マルチキャスト・グループ             | Hazelcast クラスタ内の通信で使用するマルチキャスト・グループ (アドレス) です。                                                                    |
+| multicast-port               | マルチキャスト・ポート              | Hazelcast クラスタ内の通信で使用するポート番号です。                                                                |
+| jndi-name                    | JNDI名                   | Hazelcast インスタンスにバインドする JNDI 名です。                                                                                     |
 
 各プロパティの具体的な構成例を以下に示します:
 
