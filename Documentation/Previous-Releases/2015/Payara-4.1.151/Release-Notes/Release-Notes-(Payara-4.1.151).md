@@ -1,12 +1,12 @@
-# Release Highlights
-JBatch has been upgraded to version 1.0.1-b04 and now recognises MySQL, Postgresql, Oracle, and DB2 as persistence managers. Hazelcast 3.4 has also been implemented as a clustered web session store and provider of JSR107.  
+# リリース・ハイライト
+JBatch がバージョン 1.0.1-b04 にアップデートされ、MySQL、PostgreSQL、Oracle および DB2 を永続化マネージャーとして使用できるようになりました。また、Hazelcast 3.4 が実装され、Web セッションのクラスターと JSR 107 の機能を提供可能になりました。  
 
-We are also now providing distributions of the Multi-Language (ml) releases, which contain the l10n packages from GlassFish.  
+また、多言語版 (ml) ディストリビューションを提供し、これらには GlassFish からの L10N パッケージが含まれています。  
 
-_Note – We lack translations for the additions we have made, such as the Hazelcast configuration page in the Admin Console. We would prefer to not accept internet translations as they are typically inaccurate_.    
+_Note – 管理コンソールの Hazelcast 構成ページのように独自で追加したものにはこれらの翻訳は含まれていません。インターネット翻訳を用いることによる誤訳を避けたいと考えているからです。_
 
-# Updated Modules
-This section details the modules that have been upgraded since the last release (4.1.144).
+# アップデートされたモジュール
+このセクションでは前回のリリース (4.1.144) からアップデートされたモジュールについて示します。
 * Jersey 2.15
 * Tyrus 1.9
 * JSTL-Impl 1.2.4
@@ -25,11 +25,11 @@ This section details the modules that have been upgraded since the last release 
 * JAXB-API – 2.2.13-b141020.1521
 * JAXB – 2.2.12-b141219.1637
 
-# New Module
+# 新規に追加されたモジュール
 * Hazelcast 3.4
 
-# Enhancements
-This section details the GitHub issues marked as enhancements that have been implemented for this release. You can view the issues in detail by following the provided links.
+# 機能強化
+このセクションでは、GitHub Issues で機能強化 (enhancements) とマークされたもののうち今回のリリースで実装されたものを示します。リンクを辿ることで該当する Issues を参照することができます。
 * 25 – Disable SSLv3 in default domain template
 * 28 – Integrate Hazelcast as JSR107 provider
 * 29 – Integrate Hazelcast as a clustered web session store
@@ -40,8 +40,9 @@ This section details the GitHub issues marked as enhancements that have been imp
 * 86 – Integrate different persistence managers into GF-batch-connector
 * 111 – Allow Blank Schema for JBatch
 * 149 – Update underlying specification implementations
-Fixed Issues
-This section details the GitHub issues marked as bugs that have been fixed for this release. You can view the issues in detail by following the provided links. 
+
+# 修正された課題
+このセクションでは、GitHub Issues でバグ (bugs) とマークされたもののうち今回のリリースで実装されたものを示します。リンクを辿ることで該当する Issues を参照することができます。
 * 45 – Glassfish 21148 - fixed bug in SSO clustered session management
 * 46 – Glassfish 21219
 * 47 – GLASSFISH-21146 Fixed NPE in log
