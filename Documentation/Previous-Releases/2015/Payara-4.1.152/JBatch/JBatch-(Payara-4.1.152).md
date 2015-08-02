@@ -17,7 +17,7 @@
   
   
 # <a name="1-overview"></a>1. 概要
-このページでは、Payara 4.1.151 で追加された新しい JBatch の新機能の使い方について説明します。 
+このページでは、Payara 4.1.152 で追加された JBatch の新機能の使い方について説明します。 
 
 # <a name="2-documentation-conventions"></a>2. ドキュメント規約
 _${Product-Root}_ - Payara Server ディレクトリのルートを表します。具体的には Payara をインストールした場所を参照します。

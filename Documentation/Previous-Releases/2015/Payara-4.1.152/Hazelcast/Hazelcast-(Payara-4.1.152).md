@@ -28,7 +28,7 @@
   * [7.4 restart-hazelcast](#74-restart-hazelcast)
 
 # <a name="1-overview"></a>1. 概要
-このページでは Payara 4.1.151 の Hazelcast 機能の使い方について説明します。
+このページでは Payara 4.1.152 の Hazelcast 機能の使い方について説明します。
 Hazelcast はインメモリ・データ・グリッドで、Payara Server においては Web および EJB のセッション永続化と JSR 107 (JCache) 実装を提供します。
 
 # <a name="2-documentation-conventions"></a>2. ドキュメント規約

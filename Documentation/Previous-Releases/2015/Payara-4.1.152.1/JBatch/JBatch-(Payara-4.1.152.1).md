@@ -1,116 +1,117 @@
-# Contents
-* [1. Overview](#1-overview)
-* [2. Documentation Conventions](#2-documentation-conventions)
-* [3. Defining a Schema name](#3-defining-a-schema-name)
-  * [3.1 Defining a Schema name through the Admin Console](#31-defining-a-schema-name-through-the-admin-console)
-  * [3.2 Defining a Schema name using Asadmin](#32-defining-a-schema-name-using-asadmin)
-  * [3.3 Defining a Schema name in the domain.xml file](#33-defining-a-schema-name-in-the-domainxml-file)
-  * [3.4 Specifying a Blank Schema Name](#34-specifying-a-blank-schema-name)
-* [4. Setting a Table Prefix and/or Suffix](#4-setting-a-table-prefix-andor-suffix)
-  * [4.1 Setting a Table Prefix and/or Suffix through the Admin Console](#41-setting-a-table-prefix-andor-suffix-through-the-admin-console)
-  * [4.2 Setting a Table Prefix and/or Suffix using Asadmin](#42-setting-a-table-prefix-andor-suffix-using-asadmin)
-  * [4.3 Setting a Table Prefix and/or Suffix in the domain.xml file](#43-setting-a-table-prefix-andor-suffix-in-the-domainxml-file)
-* [5. Using MySQL, PostgreSQL, Oracle, or DB2 with JBatch](#5-using-mysql-postgresql-oracle-or-db2-with-jbatch)
-  * [5.1 Usage Restrictions](#51-Usage-Restrictions)
-* [6. Altered Asadmin Commands](#6-altered-asadmin-commands)
+# 目次
+* [1. 概要](#1-overview)
+* [2. ドキュメント規約](#2-documentation-conventions)
+* [3. スキーマ名の定義](#3-defining-a-schema-name)
+  * [3.1 管理コンソールからのスキーマ名の定義](#31-defining-a-schema-name-through-the-admin-console)
+  * [3.2 asadmin を用いたスキーマ名の定義](#32-defining-a-schema-name-using-asadmin)
+  * [3.3 domain.xml ファイルにおけるスキーマ名の定義](#33-defining-a-schema-name-in-the-domainxml-file)
+  * [3.4 空のスキーマ名の扱い](#34-specifying-a-blank-schema-name)
+* [4. テーブルの Prefix and/or Suffix の設定](#4-setting-a-table-prefix-andor-suffix)
+  * [4.1 管理コンソールからのテーブルの Table Prefix and/or Suffix の設定](#41-setting-a-table-prefix-andor-suffix-through-the-admin-console)
+  * [4.2 asadmin を用いたテーブルの Table Prefix and/or Suffix の設定](#42-setting-a-table-prefix-andor-suffix-using-asadmin)
+  * [4.3 domain.xml ファイルにおけるテーブルの Table Prefix and/or Suffix](#43-setting-a-table-prefix-andor-suffix-in-the-domainxml-file)
+* [5. JBatch での MySQL、PostgreSQL、Oracle または DB2 の使い方](#5-using-mysql-postgresql-oracle-or-db2-with-jbatch)
+  * [5.1 制限事項](#51-Usage-Restrictions)
+* [6. 代替の asadmin コマンド](#6-altered-asadmin-commands)
   * [6.1 set-batch-runtime-configuration](#61-set-batch-runtime-configuration)
   
   
-# 1. Overview
-This page shall cover how to use the additional JBatch functionality in Payara 4.1.152.1.  
+# <a name="1-overview"></a>1. 概要
+このページでは、Payara 4.1.152.1 で追加された JBatch の新機能の使い方について説明します。 
 
-# 2. Documentation Conventions
-_${Product-Root}_ - This is the root of the Payara server directory, referring to where you have Payara installed.  
-_${Domain}_ - This refers to the name of your Payara domain.  
+# <a name="2-documentation-conventions"></a>2. ドキュメント規約
+_${Product-Root}_ - Payara Server ディレクトリのルートを表します。具体的には Payara をインストールした場所を参照します。
+_${Domain}_ - Payara ドメイン名への参照を表します。
 
-# 3. Defining a Schema name
-Included in this release of Payara is the ability to define the name of the database schema that will hold the batch tables. This can be set via the Admin Console, in the _domain.xml_ file, or using Asadmin commands. 
+# <a name="3-defining-a-schema-name"></a>3. スキーマ名の定義
+このリリースの Payara にはバッチ・テーブルを保持するデータベース・スキーマ名を定義する機能が含まれています。これは管理コンソール、_domain.xml_ ファイルまたは asadmin コマンドによって設定可能です。
 
-## 3.1 Defining a Schema name through the Admin Console
-* Click on the instance or cluster to move to its configuration page.
-* Select the _Batch_ tab, and from there click on the _Configuration_ sub-tab.
-* Enter your desired value in the _Database Schema Name_ field.
-* Save your changes
+## <a name="31-defining-a-schema-name-through-the-admin-console"></a>3.1 管理コンソールからのスキーマ名の定義
+* インスタンスまたはクラスターをクリックして構成ページに移動します。
+* _バッチ_ タブを選択し、さらに _構成_ サブタブをクリックします。
+* _Database Schema Name_ フィールドに値を入力します。
+* 変更を保存します。
 
-## 3.2 Defining a Schema name using Asadmin
-This is set using the `set-batch-runtime-configuration` command.  
-The command requires you to specify the Executor or Datasource lookup name, which you can do with the _-x_ or _-d_ options respectively.  
-The command defaults to targeting the Admin Server instance (_server_), to target a different instance or cluster, use the _--target_ option.  
-To specify the schema name, use the _--schemaName_ option, or its shortcut _-n_.  
-An example can be seen below:  
+## <a name="32-defining-a-schema-name-using-asadmin"></a>3.2 asadmin を用いたスキーマ名の定義
+設定には `set-batch-runtime-configuration` コマンドを使用します。
+コマンドは特定の Executor またはデータソースのルックアップ名を要求しますので、_-x_ or _-d_ オプションを用いて設定します。 
+コマンドはデフォルトで管理サーバーのインスタンス (_server_) を対象とするため、異なるインスタンスまたはクラスターを対象とするには _--target_ オプションを使用します。  
+スキーマ名を設定するには _--schemaName_ オプションまたはショートカット _-n_ を使用します。  
+サンプルを以下に示します:  
 
 `asadmin set-batch-runtime-configuration -d jdbc/__default --target cluster1 -n test`  
 
-This command expects the Admin Server to be listening on port 4848. If it is not, use the _-p_ option to specify the port, for example:  
+このコマンドは管理サーバーがポート 4848 で待機していることを想定しいます。もし異なる場合は _-p_ オプションでポートを指定します。以下に例を示します:  
 `asadmin -p 5048 set-batch-runtime-configuration -d jdbc/__default --target cluster1 -n test`  
 
-## 3.3 Defining a Schema name in the domain.xml file
-* Open up the _domain.xml_ file of the domain in question to edit.
-  * It can be found under _${Product\_Root}/glassfish/domains/${Domain}/config/_  
-* Find the _\<batch-runtime-configuration\>_ tag under the appropriate _\<config\>_ tag (e.g. _\<config name="server-config"\>_ for the Admin Server), and enter the schema name like so:  
+## <a name="33-defining-a-schema-name-in-the-domainxml-file"></a>3.3 domain.xml ファイルにおけるスキーマ名の定義
+* ドメインの _domain.xml_ ファイルを編集可能な状態で開きます。
+  * _${Product\_Root}/glassfish/domains/${Domain}/config/_ 以下を探します。
+*  _\<batch-runtime-configuration\>_ タグを _\<config\>_ tag (e.g. _\<config name="server-config"\>_ for the Admin Server) タグ以下で見つけたら、次のようにスキーマ名を入力します:  
 `<batch-runtime-configuration schema-name="testSchemaName"></batch-runtime-configuration>`
-  * Note - If you're editing the _domain.xml_ of a domain that has not been started at least once, the _batch-runtime-configuration_ tag will not exist and you will have to add it in yourself  
+  * Note - もしドメインの _domain.xml_ ファイルを編集するより前に一度もドメインを起動していない場合、_batch-runtime-configuration_ タグは作成されていませんのでユーザー自身で追加する必要があります。
 
-## 3.4 Specifying a Blank Schema Name
-If you specify a blank schema name, then the schema name will depend on the type of database being used. MySQL will use _test_, whereas Derby, Oracle, DB2 and PostgreSQL will use the username of the JDBC connection pool resource associated with the JDBC resource to which JBatch is configured to use. Take note that this only applies if you explicitly specify the schema name as blank; the schema name will still default to _APP_ if not overwritten.
+## <a name="34-specifying-a-blank-schema-name"></a>3.4 空のスキーマ名の扱い
+スキーマ名を空にした場合、使用されるスキーマ名は使用するデータベースに依存します。MySQL では _test_ スキーマ、Derby、Oracle、DB2 および PostgreSQL では JBatch 構成時に使用した JDBC リソースに従った JDBC コネクションプールのユーザー名が使用されます。JBatch 側のデフォルトのスキーマ名は _APP_ で、オーバーライドしない限り変更されません。スキーマ名を明示的に空白とした場合にはこのような挙動になることに注意してください。
 
-# 4. Setting a Table Prefix and/or Suffix
-This release of Payara allows you to set the prefix and/or the suffix of the batch table name. This can be set via the Admin Console, in the _domain.xml_ file, or using Asadmin commands.  
-  _Note - the table prefix and suffix settings may be ignored by non-RDBMS based datastores_.
-## 4.1 Setting a Table Prefix and/or Suffix through the Admin Console
-* Click on the instance or cluster to move to its configuration page.
-* Select the _Batch_ tab, and the _Configuration_ sub-tab should load.
-* Enter your desired values in the _Table Prefix_ and _Table Suffix_ fields.
-* Save your changes
+# <a name="4-setting-a-table-prefix-andor-suffix"></a>4. テーブルの Prefix and/or Suffix の設定
+このリリースの Payara ではバッチ・テーブル名の prefix and/or suffix を設定することができます。これは管理コンソールからの操作、_domain.xml_ ファイルの修正、asadmin コマンドのいずれかで行うことが可能です。
+  _Note - テーブルの prefix と suffix の設定は non-RDBMS ベースのデータストアでは無視される可能性があります。
 
-## 4.2 Setting a Table Prefix and/or Suffix using Asadmin
-This is set using the `set-batch-runtime-configuration` command.  
-The command requires you to specify the Executor or Datasource lookup name, which you can do with the _-x_ or _-d_ options respectively.  
-The command defaults to targeting the Admin Server instance (_server_), to target a different instance or cluster, use the _--target_ option.  
-TO specify the prefix, use the _--tablePrefix_ option.  
-TO specify the table suffic, use the _--tableSuffix_ option.
-An example can be seen below:  
+## <a name="41-setting-a-table-prefix-andor-suffix-through-the-admin-console"></a>4.1 管理コンソールからのテーブルの Table Prefix and/or Suffix の設定
+* インスタンスまたはクラスターから構成ページへ移動します。
+*  _バッチ_ タブを選択し、さらに  _構成_ サブタブを選択します。
+* 設定したい値を _Table Prefix_ および _Table Suffix_ フィールドに設定します。
+* 変更を保存します。
+
+## <a name="42-setting-a-table-prefix-andor-suffix-using-asadmin"></a>4.2 asadmin を用いたテーブルの Table Prefix and/or Suffix の設定
+設定には `set-batch-runtime-configuration` コマンドを使用します。  
+コマンドは特定の Executor またはデータソースのルックアップ名を要求しますので、_-x_ or _-d_ オプションを用いて設定します。 
+コマンドはデフォルトで管理サーバーのインスタンス (_server_) を対象とするため、異なるインスタンスまたはクラスターを対象とするには _--target_ オプションを使用します。  
+テーブルの Prefix を設定するには _--tablePrefix_ オプションを使用します。
+テーブルの Suffix を設定するには _--tableSuffix_ オプションを使用します。
+サンプルを以下に示します:  
 
 `asadmin set-batch-runtime-configuration -d jdbc/__default --target cluster1 --tablePrefix PRE --tableSuffix SFX`  
 
-This command expects the Admin Server to be listening on port 4848. If it is not, use the _-p_ option to specify the port, for example:  
+このコマンドは管理サーバーがポート 4848 で待機していることを想定しいます。もし異なる場合は _-p_ オプションでポートを指定します。以下に例を示します:  
 `asadmin -p 5048 set-batch-runtime-configuration -d jdbc/__default --target cluster1 --tablePrefix PRE --tableSuffix SFX`  
 
-## 4.3 Setting a Table Prefix and/or Suffix in the domain.xml file
-* Open up the _domain.xml_ file of the domain in question to edit.
-  * It can be found under _${Product\_Root}/glassfish/domains/${Domain}/config/_  
-* Find the _\<batch-runtime-configuration\>_ tag under the appropriate _\<config\>_ tag (e.g. _\<config name="server-config"\>_ for the Admin Server), and enter the table prefix and/or suffix like so:  
+## <a name="43-setting-a-table-prefix-andor-suffix-in-the-domainxml-file"></a>4.3 domain.xml ファイルにおけるテーブルの Table Prefix and/or Suffix
+* ドメインの _domain.xml_ ファイルを編集可能な状態で開きます。
+  * _${Product\_Root}/glassfish/domains/${Domain}/config/_ 以下を探します。
+*  _\<batch-runtime-configuration\>_ タグを _\<config\>_ tag (e.g. _\<config name="server-config"\>_ for the Admin Server) タグ以下で見つけたら、次のようにスキーマ名を入力します:  
 `<batch-runtime-configuration table-prefix="PRE" table-suffix="SFX"></batch-runtime-configuration>`
-  * Note - If you're editing the _domain.xml_ of a domain that has not been started at least once, the _batch-runtime-configuration_ tag will not exist and you will have to add it in yourself  
+  * Note - もしドメインの _domain.xml_ ファイルを編集するより前に一度もドメインを起動していない場合、_batch-runtime-configuration_ タグは作成されていませんのでユーザー自身で追加する必要があります。
 
-# 5. Using MySQL, PostgreSQL, Oracle, or DB2 with JBatch
-You configure JBatch to use each of these in the same way that you would configure it to use Derby.  
+# <a name="5-using-mysql-postgresql-oracle-or-db2-with-jbatch"></a>5. JBatch での MySQL、PostgreSQL、Oracle または DB2 の使い方
+Derby を使用する場合と同様の方法で簡単に JBatch を構成することができます。
 
-In the Admin Console:
-* Create a Connection Pool:
-  * Navigate to _Resources_ > _JDBC_ > _JDBC Connection Pools_ and click on _New..._
-  * Give it a name in the _Pool Name_ field, select the resource type from the _Resource Type_ drop-down, and choose the _Database Driver Vendor_ as either DB2, MySql, Oracle, or Postgresql from the _Database Driver Vendor_ menu.
-  * Set any further configuration options on the next page.
-  * Click _Finish_
-* Create a JDBC Resource:
-  * Navigate to _Resources_ > _JDBC_ > _JDBC Resources_ and click on _New..._
-  * Give it a name in the _JNDI Name_ field, and select the datasource you just created from the _Pool Name_ drop-down.
-  * Add any additional properties and select the targets for it to be enabled on.
-  * Click _OK_.
-* Navigate to the Batch configuration page of the instance or cluster:
-  * Click on the instance or cluster to move to its configuration page.
-  * Select the _Batch_ tab, and the _Configuration_ sub-tab should load.
-* Select the new datasource from the _Data Source Lookup Name_ drop-down menu.
-* Save the changes.
+管理コンソールの場合:
+* コネクションプールの作成:
+  *  _リソース_ > _JDBC_ > _JDBC コネクションプール_ を辿り _新規..._ をクリックします。
+  * _Pool 名_ フィールドに名前を入力し、 _リソース・タイプ_ からリソースを選択、_データベース・ドライバー・ベンダー_ から DB2、MySQL、Oracle、PostgreSQL のいずれかを選択します。
+  * 次のページで追加の構成オプションを設定します。
+  * _完了_ をクリックします。
+* JDBC リソースの作成:
+  * _リソース_ > _JDBC_ > _JDBC リソース_ を辿り _新規..._ をクリックします。
+  * _JNDI 名_ フィールドに名前を入力し、データソースとして作成した _Pool 名_ を選択します。
+  * 追加のプロパティを設定します。
+  * _OK_ をクリックします。
+* インスタンスまたはクラスターからバッチ構成ページを辿ります。
+  * インスタンスまたはクラスターをクリックして構成ページに移動します。
+  *  _バッチ_ タブを表示し、さらに _構成_ サブタブを表示します。
+* 新しいデータソースを _データソース・ルックアップ名_ から選択します。
+* 変更を保存します。
 
-## 5.1 Usage Restrictions
+## <a name="51-Usage-Restrictions"></a>5.1 制限事項
 
-JBatch will not create internally more than one set of Jbatch tables per schema. So in your schema if there exists a set of JBatch tables with prefixes and suffixes in the table names and then specify in the Glassfish JBatch configuration for the same schema above that you wish to use JBatch tables under a different name (for example no table prefix and suffix) then during the Jbatch initialisation phase, JBatch will attempt to create these tables since they do not exist. However since the table constraint names already exist for the existing JBatch tables in the same schema, table creation will fail. One can of course run a sql script to create the relevant JBatch schema objects under different names.
+JBatch は内部的にはスキーマ当たり 1 つを超えるバッチ・テーブルを作成することはありません。そしてスキーマに prefixes と suffixes がテーブル名に含まれる JBatch テーブルのセットが存在し、 Glassfish のバッチ構成で、異なる名前のバッチ・テーブルを使用する目的で (例えばテーブルの prefix と suffix を設定しない) 同じスキーマを指定している場合には、Jbatch の初期化フェーズ実行中に、JBatch はまだ存在しない場合にはこれらのテーブルの作成を試みます。しかし、テーブルの制約名が同一スキーマ上にある既存のバッチ・テーブルに既に存在している場合には、テーブルの作成は失敗します。1 つの場合はもちろん異なる名前の中から適切なバッチ・スキーマ・オブジェクトを作成する SQL スクリプトが実行されます。
 
-# 6. Altered Asadmin Commands
+# <a name="6-altered-asadmin-commands"></a>6. 代替の asadmin コマンド
 
-## 6.1 set-batch-runtime-configuration
-Sets the batch runtime configuration settings. This command requires the admin server to be running.
+## <a name="61-set-batch-runtime-configuration"></a>6.1 set-batch-runtime-configuration
+バッチ・ランタイムの構成を設定します。このコマンドを使用するには管理サーバーが起動している必要があります。
 
 | Option | Shortcut | Description | Default | Mandatory |
 |-----------------------------|----------|-------------------------------------------------------------------|---------|---------------------------------------------|

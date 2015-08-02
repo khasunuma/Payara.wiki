@@ -80,7 +80,7 @@ public class EmbeddedPayara
 ## <a name="41-deploying-an-application-from-the-command-line"></a>4.1 コマンドラインからのアプリケーションのデプロイ
 [セクション 3.1](#31-starting-an-instance-from-the-command-line) に記したように、すべてのコマンドに対する Payara Micro の動作は一回の Payara Micro JAR 呼び出しによって実行されます。例えば Payara Micro のインスタンスをコマンドで起動し、後からアプリケーションをデプロイするようなことはできないようになっています。
 
-インスタンスにおける起動、構成、アプリケーションのデプロイに関する一般手名構成は以下の通りとなります:
+インスタンスにおける起動、構成、アプリケーションのデプロイに関する一般的な構成は以下の通りとなります:
 
 ```Shell
 java -jar payara-micro.jar _--option1_ _--option2_ ...
@@ -225,7 +225,7 @@ java -jar payara-micro.jar --port 2468
 ## <a name="52-configuring-an-instance-programmatically"></a>5.2 プログラムからのインスタンスの構成
 Payara Micro インスタンスをプログラムから構成する場合には様々なメソッドを利用することが可能です。
 
-The configuration methods available to you should be detected by your IDE, allowing you to view them using the auto-complete feature common to most popular IDEs. Alternatively, you can consult the [付録](#8-appendices) セクションの [8.2.1 構成メソッド](#821-payara-micro-configuration-methods). 
+利用可能な構成メソッドは IDE によって見つけられるはずで、主な IDE が搭載しているオート・コンプリート機能を使用することでそれらを見ることができるでしょう。その他の方法としては [付録](#8-appendices) セクションの [構成メソッド](#821-payara-micro-configuration-methods) で調べることもできます。
 
 [4.2 プログラムからのアプリケーションのデプロイ](#42-deploying-an-application-programmatically) セクションでも注記したように、 you can either call the desired configuration commands on one line during instance initialisation, or on separate lines after creating a `PayaraMicro` variable.
 
