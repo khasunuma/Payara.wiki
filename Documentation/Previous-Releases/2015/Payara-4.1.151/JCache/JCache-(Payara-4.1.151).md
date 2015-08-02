@@ -1,7 +1,7 @@
 # 目次
 * [1. 概要](#1-overview)
 * [2. ドキュメント規約](#2-documentation-conventions)
-* [3. アプリケーションで JCache をしようするには](#3-using-jcache-in-your-applications)
+* [3. アプリケーションで JCache を使用するには](#3-using-jcache-in-your-applications)
   * [3.1 JSR 107 CachingProvider および CacheManager へのアクセス](#31-accessing-the-jsr107-caching-provider-and-cache-manager)
     * [3.1.1 インジェクションの利用](#311-using-injection)
   * [3.2 JCache アノテーションの使い方](#32-using-jcache-annotations)
