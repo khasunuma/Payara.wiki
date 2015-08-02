@@ -1,16 +1,16 @@
-# Release Highlights
-The payara-embedded-nucleus distribution has been replaced by the Payara Micro distribution. This is a light-weight distribution that has Hazelcast integrated to allow for automatic web session clustering and JCache distribution.  
+# リリース・ハイライト
+payara-embedded-nucleus ディストリビューションは、Payara Micro ディストリビューションによって置き換えられました。Payara Micro は軽量なディストリビューションで、Hazelcast との連携により自動的に Web セッション・クラスタリングと JCache を提供します。
 
-We have also added a separate Payara domain template, which has a few optimisations:
-* Increased PermGen Size of 512m (previously 192m)
-* Increased Xmx value of 1024m (previously 512m)
-* Removed Felix OSGI parameters
-* Increased HTTP thread pool size of 50 (previously 5)
-* Changed the JVM option –client to –server (this has been done for both domain templates)
-* Added the JVM option to reject client initiated TLS renegotiation
+この他にも、実運用向けの最適化を行った Payara domain template を新しく追加しました:
+* PermGen のサイズを 512m に拡大 (domain1 は 192m)
+* Xmx のサイズを 1024m に拡大 (domain1 は 512m)
+* Felix OSGI パラメータの削除
+* HTTP スレッド・プールのサイズを 50 に拡大 (domain1 は 10)
+* JVM オプション –client を –server に変更 (これは domain1 テンプレートでも実施)
+* JVM オプション に古い TLS プロトコルとのネゴシエーションを拒否する設定を追加
 
-# Updated Modules
-This section details the modules that have been updated since the last release (4.1.151).
+# アップデートされたモジュール
+このセクションでは前回のリリース (4.1.151) からアップデートされたモジュールについて示します。
 * Hazelcast 3.4.2
 * EclipseLink 2.6 (Payara Patched)
 * Weld 2.10.SP1
@@ -28,8 +28,8 @@ This section details the modules that have been updated since the last release (
 * Tyrus 1.10
 * Shoal 1.7.0-M1 (Payara Patched)
 
-# Enhancements
-This section details the GitHub issues marked as enhancements that have been implemented for this release.
+# 機能強化
+このセクションでは、GitHub Issues で機能強化 (enhancements) とマークされたもののうち今回のリリースで実装されたものを示します。
 * 72 – Create fix for GLASSFISH-21236 (JDK 9 Support)
 * 154 - Payara #154 - Removed the Classloader hack for older Hazelcast versions
 * 166 – Upgrade EclipseLink to the latest
@@ -44,8 +44,8 @@ This section details the GitHub issues marked as enhancements that have been imp
 * 234 – Upgrade Weld to 2.2.10.Final or newer
 * 259 - Ensure key system properties are set by Payara Micro
 
-# Fixed Issues
-This section details the GitHub issues marked as bugs that have been fixed for this release.
+# 不具合修正
+このセクションでは、GitHub Issues でバグ (bugs) とマークされたもののうち今回のリリースで実装されたものを示します。
 * 138 – Verify Symbolic link checking in Payara
 * 139 – Fix exception handling code in com.sun.enterprise.util.io.FileUtils.java
 * 191 – Payara Embedded Web Profile does not contain Hazelcast

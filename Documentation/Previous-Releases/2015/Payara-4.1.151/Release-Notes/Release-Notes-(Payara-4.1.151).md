@@ -41,7 +41,7 @@ _Note – 管理コンソールの Hazelcast 構成ページのように独自�
 * 111 – Allow Blank Schema for JBatch
 * 149 – Update underlying specification implementations
 
-# 修正された課題
+# 不具合修正
 このセクションでは、GitHub Issues でバグ (bugs) とマークされたもののうち今回のリリースで実装されたものを示します。リンクを辿ることで該当する Issues を参照することができます。
 * 45 – Glassfish 21148 - fixed bug in SSO clustered session management
 * 46 – Glassfish 21219

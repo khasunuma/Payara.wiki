@@ -1,7 +1,7 @@
-[**Home**](Home) > [**Documentation**](Documentation) > [**Previous Releases**](Previous-Releases) > [**Payara 4.1.152**](Previous-Releases#payara-41152) > [**JCache**](JCache-(Payara-4.1.152))
+[**Home**](Home) > [**Documentation**](Documentation) > [**以前のリリース**](Previous-Releases) > [**Payara 4.1.152**](Previous-Releases#payara-41152) > [**JCache**](JCache-(Payara-4.1.152))
 
 **Payara 4.1.152**  
-[Release Notes](Release-Notes-(Payara-4.1.152))  
+[リリースノート](Release-Notes-(Payara-4.1.152))  
 [Hazelcast](Hazelcast-(Payara-4.1.152))  
 [JBatch](JBatch-(Payara-4.1.152))  
 [JCache](JCache-(Payara-4.1.152))  
