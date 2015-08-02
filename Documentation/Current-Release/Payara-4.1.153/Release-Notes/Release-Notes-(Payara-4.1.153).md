@@ -1,14 +1,15 @@
-# Release Highlights
-This release has several notable features:
+# リリース・ハイライト
+このリリースにはいくつかの注目すべき機能があります:
 
-* The Payara Micro API has been improved, now granting control over running instances and the ability to run asadmin commands.
-* There is now an auto-binding feature for the HTTP and HTTPS ports of Payara Micro instances. This feature allows Payara Micro instances to automatically find a free port if the default or specified HTTP or HTTPS ports are already bound to.
-* This release also introduces the Payara-Blue series of distributions, built using the IBM JDK for AIX systems.
+* Payara Micro API が強化され、インスタンスの実行権限の制御や asadmin からのインスタンス起動を行えるようになりました。
+* Payara Micro インスタンスは HTTP/HTTPS ポートのオート・バインディング機能を持っています。この機能により Payara Micro は既定のポートや指定したポートが使用されていたとしても自動的に空きポートを探し出して実行できるようになりました。
+* このリリースから Payara-Blue が追加され、IBM AIX システム上の IBM JDK で Payara を利用できるようになりました。
 
-See the [What's new in Payara 4.1.153](http://payara.co.uk/whats-new-in-payara-server-41153) blog for descriptions of these features.
+これらの機能の詳細については Payara blog の記事 [What's new in Payara 4.1.153](http://payara.co.uk/whats-new-in-payara-server-41153) をご覧ください。
 
-# Updated Modules
-This section details the modules that have been updated since the last release (4.1.151).
+# アップデートされたモジュール
+このセクションでは前回のリリース (4.1.152.1) からアップデートされたモジュールについて示します。
+
 * Mojarra 2.2.11
 * Javax XML Registry API 1.0.7
 * Weld 2.2.13.Final
@@ -20,8 +21,8 @@ This section details the modules that have been updated since the last release (
 * Mail 1.5.4
 * Hazelcast 3.5
 
-# Enhancements
-This section details the GitHub issues marked as enhancements that have been implemented for this release.
+# 機能強化
+このセクションでは、GitHub Issues で機能強化 (enhancements) とマークされたもののうち今回のリリースで実装されたものを示します。
 
 * [61 - Docker support?](https://github.com/payara/Payara/issues/61)
 * [175 - Add extra usage instructions for set-batch-runtime-configuration Asadmin command](https://github.com/payara/Payara/issues/175)
@@ -39,8 +40,8 @@ This section details the GitHub issues marked as enhancements that have been imp
 * [359 - Automatically increment busy payara micro http and https ports](https://github.com/payara/Payara/pull/359)
 * [361 - Update Japanese translation](https://github.com/payara/Payara/pull/361)
 
-# Fixed Issues
-This section details the GitHub issues marked as bugs that have been fixed for this release.
+# 不具合修正
+このセクションでは、GitHub Issues でバグ (bugs) とマークされたもののうち今回のリリースで実装されたものを示します。
 
 * [204 - JBatch fails to execute job on @Startup](https://github.com/payara/Payara/issues/204)
 * [276 - lib/ext does not exist in domains created by 4.1.152 resulting in failure during add-library](https://github.com/payara/Payara/issues/276)
@@ -50,8 +51,8 @@ This section details the GitHub issues marked as bugs that have been fixed for t
 * [329 - Add support for access-logging of session attributes](https://github.com/payara/Payara/issues/329)
 * [330 - glassfish-ha module uses incorrect groupId for ha-hazelcast-store dependency](https://github.com/payara/Payara/issues/330)
 
-## Upstream Fixes
-This section details the fixes brought in from the GlassFish upstream.
+## Upstream の修正反映
+このセクションでは、GlassFish upstream によって修正されたものを示します。
 
 * [Fix for GLASSFISH-20856](https://java.net/jira/browse/GLASSFISH-20856)
 * [fix for bug GLASSFISH-20864](https://java.net/jira/browse/GLASSFISH-20864)

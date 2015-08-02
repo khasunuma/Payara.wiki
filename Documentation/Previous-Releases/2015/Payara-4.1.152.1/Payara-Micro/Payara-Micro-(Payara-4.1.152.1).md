@@ -315,7 +315,7 @@ Members [2] {
 
 もし、複数のクラスタを構築する場合には、`--mcAddress` および `mcPort` オプションに異なるマルチキャスト・アドレスとポートを定義する必要があります。異なるクラスタに属するインスタンスには異なるアドレスとポートを割り当てることになります。異なるクラスタについては新しいマルチキャスト・アドレスとポートをもとに新しいクラスタが自動的に構築されます。
 
-# 8. <a name="8-payara-micro-and-maven">Payara Micro and Maven
+# 8. <a name="8-payara-micro-and-maven"></a>Payara Micro and Maven
 Payara Micro は Maven central にアップロードされていますので、POM の依存関係に追加することで使用することが可能です。これは Payara Micro をプログラムから利用する際に必要なクラスとメソッドを簡単に追加できる手段です。
 
 プロジェクトの POM に以下の依存関係を追加してください:
@@ -349,10 +349,10 @@ Payara Micro は Maven central にアップロードされていますので、P
 `--maxHttpThreads` | HTTP スレッド・プールのスレッド最大値を設定する。 | 10
 `--help` | 構成オプションを表示する。 | 設定されない場合はこのオプションは使用されない (訳注: ヘルプは表示されない)
 
-## <a name="92-payara-micro-api"></a>8.2 Payara Micro API
+## <a name="92-payara-micro-api"></a>9.2 Payara Micro API
 このセクションには Payara Micro API に関するドキュメントが含まれます。
 
-### <a name="921-configuration-methods"></a>8.2.1 構成メソッド
+### <a name="921-configuration-methods"></a>9.2.1 構成メソッド
 このセクションでは Payara Micro API のインスタンス構成メソッドについて解説します。
 
 構成オペランド | 説明 | 取得メソッド | 設定メソッド | 既定値 | 対応するコマンドライン
@@ -370,10 +370,10 @@ Root Directory | 構成ディレクトリのルートを取得または設定す
 HTTPS Port | インスタンスがバインドする HTTPS ポートを取得または設定する。手動で設定しない場合、HTTPS ポートはバインドされない。 | `int getSslPort()` | `PayaraMicro setSslPort(int sslPort)` | -2147483648 (MIN_VALUE) (インスタンスから既定の domain.xml の値を読み出せない場合は既定値 8443 が設定される) | `--sslPort`
 No Clustering | インスタンスが属するクラスタが有効かどうかを取得または設定する。 | `boolean isNoCluster()` | `PayaraMicro setNoCluster(boolean noCluster)` | _false_ | 
 
-### <a name="922-operation-methods"></a>8.2.2 操作メソッド
+### <a name="922-operation-methods"></a>9.2.2 操作メソッド
 このセクションでは Payara Micro インスタンスを操作するその他の Payara Micro API のメソッドについて解説します。
 
-#### <a name="9221-deployment-methods"></a>8.2.2.1 デプロイメソッド
+#### <a name="9221-deployment-methods"></a>9.2.2.1 デプロイメソッド
 このセクションでは Payara Micro インスタンスにアプリケーションをデプロイするためのメソッドについて解説します。
 
 メソッド | 説明 | 既定値 | 対応するコマンドライン
@@ -381,7 +381,7 @@ No Clustering | インスタンスが属するクラスタが有効かどうか�
 `PayaraMicro addDeployment(String pathToWar)` | `pathToWar` パラメータで示されたファイルを見つけ、インスタンス起動時にデプロイするファイルの一覧に追加する。 | N/A | `--deploy`
 `PayaraMicro addDeploymentFile(File file)` | `file` パラメータで示されたファイル (複数の場合あり) を見つけ、インスタンス起動時にデプロイするファイルとする。 | N/A | `--deploy`
 
-#### <a name="9222-setup-and-shutdown-methods"></a>8.2.2.2 起動・停止メソッド
+#### <a name="9222-setup-and-shutdown-methods"></a>9.2.2.2 起動・停止メソッド
 このセクションでは Payara Micro インスタンスの設定メソッドについて解説します。
 
 メソッド | 説明
