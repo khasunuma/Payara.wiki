@@ -20,8 +20,8 @@
 このページでは、Payara 4.1.151 で導入された新しい JBatch の新機能の使い方について説明します。 
 
 # <a name="2-documentation-conventions"></a>2. ドキュメント規約
-_${Product-Root}_ - Payara Server ディレクトリのルートを表します。具体的には Payara をインストールした場所を参照します。  
-_${Domain}_ - Payara ドメイン名への参照を表します。  
+_${Product-Root}_ - Payara Server ディレクトリのルートを表します。具体的には Payara をインストールした場所を参照します。
+_${Domain}_ - Payara ドメイン名への参照を表します。
 
 # <a name="3-defining-a-schema-name"></a>3. スキーマ名の定義
 このリリースの Payara にはバッチ・テーブルを保持するデータベース・スキーマ名を定義する機能が含まれています。これは管理コンソール、_domain.xml_ ファイルまたは asadmin コマンドによって設定可能です。
