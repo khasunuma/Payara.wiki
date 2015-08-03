@@ -51,7 +51,8 @@ Payara Micro は Payara Embedded Web リリースからビルドした新しい�
 
 このドキュメントで示すパスはすべて、Unix/Linux ファイル・パス構造 (スラッシュ前置) で表現します。
 
-The owning class of an API method will not be explicitly stated unless it is not clear if an instance has been started or not; methods that operate on Payara Micro instances before they have been bootstrapped (instances that have not yet been started) are contained in the `PayaraMicro` class, whereas methods that operate on bootstrapped instances (running instances) are contained within the `PayaraMicroRuntime` class. 
+Payara Micro インスタンスが起動しているかどうか明確でないと、API メソッドを持つクラスははっきりしないでしょう。Payara Micro インスタンスのブート前 (インスタンスがまだ起動していない状態) にこれを操作するメソッドはは `Payara Micro` クラスに含まれます。
+それ以外の、インスタンスのブート後 (インスタンスが起動している) にこれを操作するメソッドは `PayaraMicroRuntime` クラスに含まれます。
 
 # <a name="3-starting-an-instance"></a>3. インスタンスの起動
 このセクションではインスタンスを起動する最も基本的な事柄について説明します。
@@ -91,8 +92,8 @@ public class EmbeddedPayara
 }
 ```
 
-To start an instance with non-default settings (configuration changes or deploying applications upon startup), you have to call the `getInstance()` method before using `bootstrap()`. More details on this can be found in the [Configuring an Instance](#52-configuring-an-instance-programmatically) section.
-The use of the `getInstance()` method does not exclude you from using the default settings however; calling the `bootstrap()` method on its own (as shown in the example above) is functionally equivalent to calling the `bootstrap()` method directly after the `getInstance()` method, such as in the example below:
+既定の設定以外 (起動時に設定を変更するかアプリケーションをデプロイする場合) でインスタンスを開始するには、`bootstrap()` メソッドを使用する前に `getInstance()` を呼び出す必要があります。これについての詳細は [インスタンスの構成](#52-configuring-an-instance-programmatically) を参照してください。 
+`getInstance()` メソッドを使用しても既定の設定が使用できなくなるわけではありません。`bootstrap()` メソッドの呼び出し (上記の例のような) は `bootstrap()` メソッドを `getInstance()` の後に直接呼び出す場合と機能的に等価です。以下に例を示します。
 
 ```Java
 import fish.payara.micro.BootstrapException;
@@ -107,7 +108,7 @@ public class EmbeddedPayara
 }
 ```
 
-The `bootStrap()` method returns a `PayaraMicroRuntime` object instance, which is comes with various methods that afford you control over the instance and its cluster after you have bootstrapped it. To take advantage of this, you have to initialise a `PayaraMicroRuntime` object from the `bootStrap` method, like so:
+`bootStrap()` メソッドは `PayaraMicroRuntime` オブジェクトのインスタンスを返します。これはブート後にインスタンスとクラスタを制御するための様々なメソッドを提供します。この利点を享受するには、以下に示すように `bootStrap` メソッドの呼び出し前に `PayaraMicroRuntime` オブジェクトを初期化しておく必要があります。
 
 ```Java
 import fish.payara.micro.BootstrapException;
@@ -256,9 +257,8 @@ public class EmbeddedPayara
 ```
 
 ### <a name="422-deploying-an-application-programmatically-to-a-bootstrapped-instance"></a>4.2.2 ブート済インスタンスへのアプリケーションのデプロイ
-There are two methods available for deploying an application to a bootstrapped instance: `deploy(File war)` and `deploy(String name, InputStream is)`.
-
-The first works in the same way as the `addDeploymentFile` method described in [section 4.2.1](#421-deploying-an-application-programmatically-during-bootstrap).
+ブート済インスタンスへアプリケーションをデプロイするには 2 つのメソッド `deploy(File war)` と `deploy(String name, InputStream is)` を使用することができます。
+最初のメソッドは [セクション 4.2.1](#421-deploying-an-application-programmatically-during-bootstrap) で説明した `addDeploymentFile` と同じ働きをします。
 
 ```Java
 import fish.payara.micro.BootstrapException;
@@ -277,7 +277,7 @@ public class EmbeddedPayara
 }
 ```
 
-The second method allows you to deplor WARs from an InputStream:
+2 つ目のメソッドでは InputStream から WAR をデプロイすることが可能です。
 
 ```Java
 import fish.payara.micro.PayaraMicro;
@@ -308,9 +308,8 @@ public class EmbeddedPayara
 }
 ```
 
-As an alternative to using the two methods above, you can use the `run(Collection<InstanceDescriptor> members, String command, String... args )` method to run the `deploy` asadmin command. To deploy to a single instance, you must create a _members_ Collection only containing a single instance.
-
-As an example of deploying an application to only the local instance with the run command:
+上記 2 つのメソッドの代わりとして、`run(Collection<InstanceDescriptor> members, String command, String... args )` メソッドで asadmin の `deploy` コマンドを実行する方法もあります。単一のインスタンスにデプロイするために、単一のインスタンスのみに含まれる _members_ コレクションを作成する必要があります。
+実行コマンドを用いてローカル・インスタンスのみにアプリケーションをデプロイする例を挙げます。
 
 ```Java
 import fish.payara.micro.PayaraMicro;
