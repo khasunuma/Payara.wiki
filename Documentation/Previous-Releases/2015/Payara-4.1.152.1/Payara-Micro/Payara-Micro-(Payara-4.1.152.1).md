@@ -81,7 +81,7 @@ public class EmbeddedPayara
 ## <a name="41-deploying-an-application-from-the-command-line"></a>4.1 コマンドラインからのアプリケーションのデプロイ
 [セクション 3.1](#31-starting-an-instance-from-the-command-line) に記したように、すべてのコマンドに対する Payara Micro の動作は一回の Payara Micro JAR 呼び出しによって実行されます。例えば Payara Micro のインスタンスをコマンドで起動し、後からアプリケーションをデプロイするようなことはできないようになっています。
 
-インスタンスにおける起動、構成、アプリケーションのデプロイに関する一般手名構成は以下の通りとなります:
+インスタンスにおける起動、構成、アプリケーションのデプロイに関する一般的な構成は以下の通りとなります:
 
 ```Shell
 java -jar payara-micro.jar _--option1_ _--option2_ ...
@@ -229,9 +229,9 @@ Payara Micro インスタンスをプログラムから構成する場合には�
 
 利用可能な構成メソッドは IDE によって見つけられるはずで、主な IDE が搭載しているオート・コンプリート機能を使用することでそれらを見ることができるでしょう。その他の方法としては [付録](#9-appendices) セクションの [構成メソッド](#921-payara-micro-configuration-methods) で調べることが挙げられます。
 
-[4.2 プログラムからのアプリケーションのデプロイ](#42-deploying-an-application-programmatically) セクションでも注記したように、 you can either call the desired configuration commands on one line during instance initialisation, or on separate lines after creating a `PayaraMicro` variable.
+[プログラムからのアプリケーションのデプロイ](#42-deploying-an-application-programmatically) セクションでも注記したように、インスタンスの初期化中に必要な構成コマンドを 1 行で呼び出すか、あるいは `PayaraMicro` 変数の作成後に行を分割して呼び出すことができます。
 
-同じセクションでこちらも追記しましたが: インスタンスの構成は一旦 Payara Micro を起動したら (Bootstrap が呼び出されたら) 変更することができません。
+同じセクションでこちらも追記しましたが、インスタンスの構成は一旦 Payara Micro を起動したら (Bootstrap が呼び出されたら) 変更することができません。
 
 ここで、異なる HTTP とクラスタ・ポートをワンライナーで指定した例を以下に示します:
 
@@ -276,9 +276,9 @@ Payara Micro のインスタンスをシャットダウンする唯一の方法�
 >訳注: Payara Micro はシャットダウン・フックを実装しており、そこで自身のシャットダウン処理を実行するようになっています。
 
 ## <a name="62-stopping-an-instance-programmaticall"></a>6.2 プログラムからのインスタンスの停止
-プログラム上から Payara Micro のインスタンスをシャットダウンする場合、`PayaraMicro` クラスの `shutdown()` メソッドを呼び出します。
+プログラムから Payara Micro のインスタンスをシャットダウンする場合、`PayaraMicro` クラスの `shutdown()` メソッドを呼び出します。
 You must call this method specifically on the instance of Payara Micro that you want to shut down, so will realistically only be used on a `PayaraMicro` instance variable:
-Payara Micro のインスタンスに対してこのメソッドをしなければならない場合、`PayaraMicro` のインスタンス変数を保持しておく必要があります。
+Payara Micro のインスタンスに対してこのメソッドを呼び出さなければならない場合、`PayaraMicro` のインスタンス変数を保持しておく必要があります。
 
 ```Java
 import fish.payara.micro.BootstrapException;
