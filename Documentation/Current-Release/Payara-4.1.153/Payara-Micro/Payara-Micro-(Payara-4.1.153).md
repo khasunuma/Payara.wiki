@@ -152,14 +152,14 @@ java -jar payara-micro.jar --deploy /home/user/example.war
 java -jar payara-micro.jar --deploy /home/user/example.war --deploy /home/user/test.war
 ```
 
-Alternatively, you can use the `--deploymentDir` option. This option specifies a directory to scan for deployable archives, allowing you to store all of the applications you wish to be deployed in a directory, and have them be deployed automatically upon instance startup.
+`--deploy` の代わりに `--deploymentDir` オプションを使用することもできます。このオプションはデプロイ可能なアーカイブが格納されているディレクトリを指定し、ディレクトリ内にあるデプロイしたいすべてのアプリケーションをストアした上で、インスタンス起動時にそれらを自動的にデプロイします。
 
 ```Shell
 java -jar payara-micro.jar --deploymentDir /home/user/deployments
 ```
 
 ## <a name="42-deploying-applications-programmatically"></a>4.2 プログラムからのアプリケーションのデプロイ
-This section details deploying applications from within your code.
+このセクションではアプリケーションをコードからデプロイする方法について解説します。
 
 ### <a name="421-deploying-an-application-programmatically-during-bootstrap"></a>4.2.1 ブート時のアプリケーションのデプロイ
 ブート時にコードからアプリケーションをデプロイするには 2 種類のメソッドがあります: `addDeployment(String pathToWar)`, and `addDeploymentFile(File file)`.
@@ -349,10 +349,10 @@ public class EmbeddedPayara
 ```
 
 ### <a name="4221-deploying-an-application-to-multiple-bootstrapped-instances-programmatically"></a>4.2.2.1 ブート済インスタンスへのアプリケーションのデプロイ
-As noted to in the [previous section](#422-deploying-an-application-programmatically-to-a-bootstrapped-instance), you can use the `run` method to run the `deploy` asadmin command on one or more clustered instances.
-There are two _run_ methods available for running asadmin commands: one which runs an asadmin command on a subset of instances in a cluster, and another than runs an asadmin command on all instances in a cluster. More detail on these can be found in the [Running Asadmin Commands on Bootstrapped Instances](#10-running-asadmin-commands-on-bootstrapped-instances) section.
+[前のセクション](#422-deploying-an-application-programmatically-to-a-bootstrapped-instance) で明記したように、`run` メソッドを使用することで asadmin コマンドの `deploy` による単一または複数のクラスタ・インスタンスへのデプロイが可能です。
+asadmin コマンドを実行するために _run_ メソッドは 2 種類が用意されています。1 つはクラスタ内のインスタンスのサブセットに対して asadmin コマンドを実行し、もう 1 つはクラスタのすべてのインスタンスに対して asadmin コマンドを実行します。より詳しい説明については [10. ブート済インスタンス上での asadmin コマンドの実行](#10-running-asadmin-commands-on-bootstrapped-instances) のセクションを参照してください。
 
-As an example of deploying an application to all instances in a cluster:
+クラスタのすべてのインスタンスにアプリケーションをデプロイする例を以下に示します:
 
 ```Java
 import fish.payara.micro.PayaraMicro;
@@ -371,10 +371,10 @@ public class EmbeddedPayara
 }
 ```
 
-See the [previous section](#422-deploying-an-application-programmatically-to-a-bootstrapped-instance) for an example on using the `run` method on a subset of instances in a cluster.
+`run` メソッドを使用してクラスタ内の一部のインスタンスに対して実行する例については [previous section](#422-deploying-an-application-programmatically-to-a-bootstrapped-instance) を参照してください。
 
 # <a name="5-configuring-an-instance"></a>5. インスタンスの構成
-このセクションでは Payara Micro インスタンスの構成方法に付いてみてゆきます。
+このセクションでは Payara Micro インスタンスの構成方法についてみてゆきます。
 
 ## <a name="51-configuring-an-instance-from-the-command-line"></a>5.1 コマンドラインからのインスタンスの構成
 [セクション 4.1](#41-deploying-an-application-from-the-command-line) で示したように、インスタンスの構成と起動は１行で完結しなければなりません。
@@ -463,7 +463,7 @@ public class EmbeddedPayara
 }
 ```
 
-The `shutdown()` method of the `PayaraMicroRuntime` class is tied to an instance variable, so is used in much the same way:
+`PayaraMicroRuntime` クラスの `shutdown()` メソッドは単一の変数に関連付けられています。つまり、同じ方法としてよく使用されます:
 
 ```Java
 import fish.payara.micro.PayaraMicro;
@@ -514,12 +514,12 @@ Payara Micro は Maven central にアップロードされていますので、P
 ```
 
 # <a name="9-payara-micro-http-and-https-auto-binding"></a>9. Payara Micro の HTTP/HTTPS 自動バインド
-Payara Micro supports an auto-binding feature for its HTTP and HTTPS port, allowing Payara Micro to dynamically find a free HTTP or HTTPS port as required during startup.
+Payara Micro は HTTP および HTTPS ポートの自動バインディング機能をサポートします。この機能を使用することにより Payara Micro は起動時に必要とされる空きの HTTP または HTTPS ポートを動的に探すことができるようになります。
 
-This feature is controlled through these three options:  
-* --autoBindHttp – Enables auto-bind functionality for the HTTP port  
-* --autoBindSsl – Enables auto-bind functionality for the HTTPS port  
-* --autoBindRange – Sets the range for the auto-bind feature  
+この機能は 3 つのオプションによって制御されます:
+* --autoBindHttp – HTTP ポートに対してオートバインド機能を有効にする
+* --autoBindSsl – HTTPS ポートに対してオートバインド機能を有効にする
+* --autoBindRange – オートバインド機能で利用する (訳注: ポートの) 範囲を設定する
 
 When auto-binding is enabled, Payara Micro will attempt to connect to the port specified with the `--port` or `--sslPort` option (or, if these options are not specified, to port 8080 and 8181 respectively), and if that port is busy, it will instead try to bind on the next port up, repeating this process until it finds a free port, or the `--autoBindRange` limiter is reached.  
 
@@ -538,7 +538,7 @@ java -jar payara-micro.jar --port 8080 --autoBindHttp --sslPort 8181 --autoBindS
 Be aware that the auto-bind feature does not currently read port values from domain.xml files; if the `--port` and `--sslPort` options are not used, then the `--autoBindHttp` and `--autoBindSsl` options will assume that the HTTP and HTTPS ports will be at the default values of 8080 and 8181 respectively.
 
 # <a name="10-running-asadmin-commands-on-bootstrapped-instances"></a>10. ブート済インスタンス上での asadmin コマンドの実行
-There are two methods available for running asadmin commands, both named `run`.
+asadmin コマンドを実行するには 2 つのメソッドが用意されており、ともに `run` というメソッド名となっています。
 
 The first, `run(String command, String... args )`, runs the specified asadmin command on all instances in a runtime's cluster. It returns a `Map<InstanceDescriptor, Future<ClusterCommandResult>>`, as detailed in the [appendices](#13224-run-methods).
 
