@@ -540,11 +540,11 @@ java -jar payara-micro.jar --port 8080 --autoBindHttp --sslPort 8181 --autoBindS
 # <a name="10-running-asadmin-commands-on-bootstrapped-instances"></a>10. ブート済インスタンス上での asadmin コマンドの実行
 asadmin コマンドを実行するには 2 つのメソッドが用意されており、ともに `run` というメソッド名となっています。
 
-The first, `run(String command, String... args )`, runs the specified asadmin command on all instances in a runtime's cluster. It returns a `Map<InstanceDescriptor, Future<ClusterCommandResult>>`, as detailed in the [appendices](#13224-run-methods).
+1 つは `run(String command, String... args )` で、実行中のクラスタの全インスタンスで指定した asadmin コマンドを実行します。このメソッドは `Map<InstanceDescriptor, Future<ClusterCommandResult>>` を返します。詳細は [付録](#13224-run-methods) を参照してください。
 
-The second, `run(Collection<InstanceDescriptor> members, String command, String... args )`, runs the specified asadmin commond on all instances contained in the Collection supplied. It returns a Map of the same type as the other run method. You can use the 
+もう 1 つは `run(Collection<InstanceDescriptor> members, String command, String... args )` で、実行中のクラスタの全インスタンスでコレクションに含まれるすべての asadmin コマンドを実行します。このメソッドはもう一方のメソッドと同じ形式の Map を返します。
 
-Examples on using the first and second methods can be seen in sections [4.2.2](#422-deploying-an-application-programmatically-to-a-bootstrapped-instance) and [4.2.2.1](#4221-deploying-an-application-to multiple-bootstrapped-instances-programmatically) respectively. The first example shows one way in which you can construct a Collection containing a subset of the running instances in a cluster using the `getClusteredPayara()` method to get the _InstanceDescriptor_ identifiers.
+2 つのメソッドの使用例がそれぞれ [4.2.2](#422-deploying-an-application-programmatically-to-a-bootstrapped-instance) と [4.2.2.1](#4221-deploying-an-application-to multiple-bootstrapped-instances-programmatically) にあります。最初の例は `getClusteredPayara()` メソッドを用いてクラスタ内で実行中のインスタンスの _InstanceDescriptor_ 識別子のコレクションを作成する 1 つの方法です。
 
 # <a name="11-running-callable-objects-on-bootstrapped-instances"></a>11. ブート済インスタンス上での Callable Objects の実行
 Like with running asadmin commands, there are two methods available for running Callable objects, both also named `run`.
