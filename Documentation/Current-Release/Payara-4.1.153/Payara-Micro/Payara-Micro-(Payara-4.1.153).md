@@ -521,21 +521,21 @@ Payara Micro は HTTP および HTTPS ポートの自動バインディング機
 * --autoBindSsl – HTTPS ポートに対してオートバインド機能を有効にする
 * --autoBindRange – オートバインド機能で利用する (訳注: ポートの) 範囲を設定する
 
-When auto-binding is enabled, Payara Micro will attempt to connect to the port specified with the `--port` or `--sslPort` option (or, if these options are not specified, to port 8080 and 8181 respectively), and if that port is busy, it will instead try to bind on the next port up, repeating this process until it finds a free port, or the `--autoBindRange` limiter is reached.  
+自動バインドが有効な時、Payara Micro は `--port` または `--sslPort` オプションで指定されたポートに対して接続を試みます (これらのオプションが指定されない場合はポート 8080 と 8181 が指定されたものとみなします)。もし、これらのポートがビジーであれば、次のポートへの接続を試み、空きのポートが見つかるか、`--autoBindRange` で指定したリミットに達するまで処理を繰り返します。 
 
-For example, if ports 8080, 8081, and 8181 were busy, and ports 8082 and 8182 were free, then starting Payara Micro with the following command would have the HTTP port bind to 8082 and the HTTPS port bind to 8182:
+例えば、ポート 8080、8081 および 8181 がビジーで、ポート 8082 および 8182 が空いているとして、Payara Micro を以下のコマンドで起動すると HTTP ポート 8082 および HTTPS ポート 8182 で接続します:
 
 ```Shell
 java -jar payara-micro.jar --autoBindHttp --sslPort 8181 --autoBindSsl
 ```
 
-Whereas the following would fail to start in the same situation because `--autoBindRange` is not large enough (no free port within the range of 8080-8081):
+一方、同じ状況で以下のコマンドでは失敗します。`--autoBindRange` が十分な大きさでないためです (8080-8081 の間に空きのポートがありません):
 
 ```Shell
 java -jar payara-micro.jar --port 8080 --autoBindHttp --sslPort 8181 --autoBindSsl --autoBindRange 1
 ```
 
-Be aware that the auto-bind feature does not currently read port values from domain.xml files; if the `--port` and `--sslPort` options are not used, then the `--autoBindHttp` and `--autoBindSsl` options will assume that the HTTP and HTTPS ports will be at the default values of 8080 and 8181 respectively.
+自動バインド機能は domain.xml ファイルに記述されたポートの値を読み込まないことに注意してください。もし `--port` および `--sslPort` オプションが使用されていないのであれば、`--autoBindHttp` および `--autoBindSsl` オプションは HTTP および HTTPS ポートがデフォルトの 8080 と 8181 であるとみなします。
 
 # <a name="10-running-asadmin-commands-on-bootstrapped-instances"></a>10. ブート済インスタンス上での asadmin コマンドの実行
 asadmin コマンドを実行するには 2 つのメソッドが用意されており、ともに `run` というメソッド名となっています。
@@ -562,7 +562,7 @@ You can view the methods associated with CDI Events in the [appendices](#13223-c
 ## <a name="131-payara-micro-command-line-options"></a>13.1 Payara Micro のコマンドライン・オプション
 
 構成オプション | 説明 | 既定値
--- | --- | ---
+--- | --- | ---
 `--noCluster` | このインスタンスでクラスタリングを無効にする。 | _false_
 `--port` | このインスタンスがバインドする HTTP ポート を指定する。 | 8080
 `--sslPort` | このインスタンスがバインドする HTTPS ポート を指定する。 | 設定されない場合、HTTPS は無効。
@@ -571,15 +571,15 @@ You can view the methods associated with CDI Events in the [appendices](#13223-c
 `--startPort` | クラスタのリスン開始ポート番号を指定する。 | 5900
 `--name` | インスタンス名を指定する。 | 生成された UUID。
 `--rootDir` | 構成ディレクトリのルートを指定する。再起動時に構成情報を保存する。 | 設定されない場合は値が設定されず、一時ディレクトリが使用される。
-`--deploymentDir` | Sets a directory which will be scanned for WAR files for auto-deployment. | 設定されない場合は値が設定されず、使用されることもない。
+`--deploymentDir` | 自動デプロイを行う WAR ファイルを走査するディレクトリを指定する。 | 設定されない場合は値が設定されず、使用されることもない。
 `--deploy` | デプロイする WAR ファイル (パス文字列) を指定する。 | 設定されない場合は値が設定されず、使用されることもない。
 `--domainConfig` | 代替の domain.xml ファイルでサーバー構成を上書きする。 | 設定されない場合は Payara Micro に含まれる domain.xml が使用される。
 `--minHttpThreads` | HTTP スレッド・プールのスレッド最小値を設定する。 | 10
 `--maxHttpThreads` | HTTP スレッド・プールのスレッド最大値を設定する。 | 10
-`--hzConfigFile` | Sets the Hazelcast configuration file to use for overriding the in-built Hazelcast cluster configuration. | if not set, the in-built Hazelcast configuration file is used.
-`--autoBindHttp` | Enables auto-binding for the HTTP port | _false_
-`--autoBindSsl` | Enables auto-binding for the HTTPS port | _false_
-`--autoBindRange` | Sets the range for HTTP and HTTPS port auto-binding. | 5
+`--hzConfigFile` | 組み込みの Hazelcast クラスタ構成を上書きするための Hazelcast 構成ファイルを設定する。 | if not set, the in-built Hazelcast configuration file is used.
+`--autoBindHttp` | HTTP ポートの自動バインドを有効にする。 | _false_
+`--autoBindSsl` | HTTPS ポートの自動バインドを有効にする。 | _false_
+`--autoBindRange` | HTTP および HTTPS ポートの自動バインドの範囲を設定する。 | 5
 `--help` | 構成オプションを表示する。 | 設定されない場合はこのオプションは使用されない (訳注: ヘルプは表示されない)
 
 ## <a name="132-payara-micro-api"></a>13.2 Payara Micro API
