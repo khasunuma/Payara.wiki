@@ -542,7 +542,7 @@ asadmin コマンドを実行するには 2 つのメソッドが用意されて
 
 1 つは `run(String command, String... args )` で、実行中のクラスタの全インスタンスで指定した asadmin コマンドを実行します。このメソッドは `Map<InstanceDescriptor, Future<ClusterCommandResult>>` を返します。詳細は [付録](#13224-run-methods) を参照してください。
 
-もう 1 つは `run(Collection<InstanceDescriptor> members, String command, String... args )` で、実行中のクラスタの全インスタンスでコレクションに含まれるすべての asadmin コマンドを実行します。このメソッドはもう一方のメソッドと同じ形式の Map を返します。
+もう 1 つは `run(Collection<InstanceDescriptor> members, String command, String... args )` で、実行中のクラスタの一部のインスタンスで asadmin コマンドを実行します。このメソッドはもう一方のメソッドと同じ形式の Map を返します。
 
 2 つのメソッドの使用例がそれぞれ [4.2.2](#422-deploying-an-application-programmatically-to-a-bootstrapped-instance) と [4.2.2.1](#4221-deploying-an-application-to multiple-bootstrapped-instances-programmatically) にあります。最初の例は `getClusteredPayara()` メソッドを用いてクラスタ内で実行中のインスタンスの _InstanceDescriptor_ 識別子のコレクションを作成する 1 つの方法です。
 
@@ -576,7 +576,7 @@ CDI イベントと連携するためのメソッドについては [付録](#13
 `--domainConfig` | 代替の domain.xml ファイルでサーバー構成を上書きする。 | 設定されない場合は Payara Micro に含まれる domain.xml が使用される。
 `--minHttpThreads` | HTTP スレッド・プールのスレッド最小値を設定する。 | 10
 `--maxHttpThreads` | HTTP スレッド・プールのスレッド最大値を設定する。 | 10
-`--hzConfigFile` | 組み込みの Hazelcast クラスタ構成を上書きするための Hazelcast 構成ファイルを設定する。 | if not set, the in-built Hazelcast configuration file is used.
+`--hzConfigFile` | 組み込みの Hazelcast クラスタ構成を上書きするための Hazelcast 構成ファイルを設定する。 | 設定されない場合は組み込みの Hazelcast 構成ファイルが使用される。
 `--autoBindHttp` | HTTP ポートの自動バインドを有効にする。 | _false_
 `--autoBindSsl` | HTTPS ポートの自動バインドを有効にする。 | _false_
 `--autoBindRange` | HTTP および HTTPS ポートの自動バインドの範囲を設定する。 | 5
@@ -596,15 +596,15 @@ Cluster Port | クラスタのマルチキャスト・ポートを取得また�
 Cluster Start Port | Payara Micro インスタンスがクラスタ接続を開始するときのポート番号を取得または設定する。 | `int getClusterStartPort()` | `Payara Micro setClusterStartPort(int hzStartPort)` | -2147483648 (MIN_VALUE) (インスタンスから読み出せない場合は既定値の 5900 が設定される) | `--startPort`
 Deployment Directory | デプロイするアーカイブをスキャンするディレクトリを取得または設定する。 | `File getDeploymentDir()` | `Payara Micro setDeploymentDir(File deploymentRoot)` | `null` | `--deploymentDir`
 HTTP Port | インスタンスがバインドする HTTP ポートを取得または設定する。 | `int getHttpPort()` | `Payara Micro setHttpPort(int httpPort)` | -2147483648 (MIN_VALUE) (インスタンスから既定の domain.xml の値を読み出せない場合は既定値 8080 が設定される) | `--port`
-Instance Name | インスタンス名を取得または設定する。 | `String getInstanceName()` | `PayaraMicro setInstanceName(String instanceName)` | Generated Universally Unique Identifier. | `--name`
+Instance Name | インスタンス名を取得または設定する。 | `String getInstanceName()` | `PayaraMicro setInstanceName(String instanceName)` | Generated Universally Unique Identifier (GUID) | `--name`
 Maximum HTTP Threads | HTTP スレッド・プールのスレッド最大値を取得または設定する。 | `int getMaxHttpThreads()` | `Payara Micro setMaxHttpThreads(int maxHttpThreads)` | -2147483648 (MIN_VALUE) (インスタンスから既定の domain.xml の値を読み出せない場合は既定値 10 が設定される) | `--maxHttpThreads`
 Minimum HTTP Threads | HTTP スレッド・プールのスレッド最小値を取得または設定する。 | `int getMinHttpThreads()` | `Payara Micro setMinHttpThreads(int minHttpThreads)` | -2147483648 (MIN_VALUE) (インスタンスから既定の domain.xml の値を読み出せない場合は既定値 10 が設定される) | `--minHttpThreads`
 Root Directory | 構成ディレクトリのルートを取得または設定する。 | `File getRootDir()` | `Payara Micro setRootDir(File rootDir)` | `null` | `--rootDir`
 HTTPS Port | インスタンスがバインドする HTTPS ポートを取得または設定する。手動で設定しない場合、HTTPS ポートはバインドされない。 | `int getSslPort()` | `PayaraMicro setSslPort(int sslPort)` | -2147483648 (MIN_VALUE) (インスタンスから既定の domain.xml の値を読み出せない場合は既定値 8443 が設定される) | `--sslPort`
 No Clustering | インスタンスが属するクラスタが有効かどうかを取得または設定する。 | `boolean isNoCluster()` | `PayaraMicro setNoCluster(boolean noCluster)` | _false_ | 
-HTTP Auto-Binding | Enables or Disables auto-binding of the HTTP port for an instance. | `boolean getHttpAutoBind()` | `PayaraMicro setHttpAutoBind(boolean httpAutoBind)` | _false_ | `--autoBindHttp`
-HTTPS Auto-Binding | Enables or Disables auto-binding of the HTTPS port for an instance. | `boolean getSslAutoBind()` | `PayaraMicro setSslAutoBind(boolean sslAutoBind)` | _false_ | `--autoBindSsl`
-Auto-Bind Range | Sets the range for HTTP and HTTPS port auto-binding. | `int getAutoBindRange()` | `PayaraMicro setAutoBindRange(int autoBindRange)` | 5 | `--autoBindRange`
+HTTP Auto-Binding | インスタンスの HTTP ポートの自動バインドを有効または無効にする。 | `boolean getHttpAutoBind()` | `PayaraMicro setHttpAutoBind(boolean httpAutoBind)` | _false_ | `--autoBindHttp`
+HTTPS Auto-Binding | インスタンスの HTTPS ポートの自動バインドを有効または無効にする。 | `boolean getSslAutoBind()` | `PayaraMicro setSslAutoBind(boolean sslAutoBind)` | _false_ | `--autoBindSsl`
+Auto-Bind Range | HTTP および HTTPS ポートの自動バインドの範囲を設定する。 | `int getAutoBindRange()` | `PayaraMicro setAutoBindRange(int autoBindRange)` | 5 | `--autoBindRange`
 
 ### <a name="1322-operation-methods"></a>13.2.2 操作メソッド
 このセクションでは Payara Micro インスタンスを操作するその他の Payara Micro API のメソッドについて解説します。
@@ -621,8 +621,8 @@ Auto-Bind Range | Sets the range for HTTP and HTTPS port auto-binding. | `int ge
 ##### <a name="132212-payaramicroruntimeclass-methods"></a>13.2.2.1.2 PayaraMicroRuntime クラスのメソッド
 メソッド | 説明
 --- | ---
-`boolean deploy(String name, InputStream is)` | Deploys an application from an InputStream with the name specified.
-`boolean deploy(File war)` | Deploys the application located at the _war_ parameter path.
+`boolean deploy(String name, InputStream is)` | アプリケーション名を指定して InputStream からデプロイする。
+`boolean deploy(File war)` | 引数 _war_ で指定されたアプリケーションをデプロイする。
 
 #### <a name="13222-setup-and-shutdown-methods"></a>13.2.2.2 起動・停止メソッド
 このセクションでは Payara Micro インスタンスの設定メソッドについて解説します。
@@ -645,28 +645,28 @@ Auto-Bind Range | Sets the range for HTTP and HTTPS port auto-binding. | `int ge
 
 メソッド | 説明
 --- | ---
-`void addCDIEventListener(CDIEventListener listener)` | Adds a CDI Event Listener.
-`void removeCDIEventListener(CDIEventListener listener)` | Removes a CDI Event Listener.
-`void addClusterListener(PayaraClusterListener listener)` | Adds a Cluster Listener.
-`void removeClusterListener(PayaraClusterListener listener)` | Removes a Cluster Listener.
-`void publishCDIEvent(PayaraClusteredCDIEvent event)` | Publishes a CDI Event.
+`void addCDIEventListener(CDIEventListener listener)` | CDI イベント・リスナを追加する。
+`void removeCDIEventListener(CDIEventListener listener)` | CDI イベント・リスナを削除する。
+`void addClusterListener(PayaraClusterListener listener)` | クラスタ・リスナを追加する。
+`void removeClusterListener(PayaraClusterListener listener)` | クラスタ・リスナを削除する。Listener.
+`void publishCDIEvent(PayaraClusteredCDIEvent event)` | CDI イベントを発行する。
 
 #### <a name="13224-run-methods"></a>13.2.2.4 実行メソッド
 このセクションではブート済のインスタンスで使用できる _asadmin_ コマンドまたは _Callable_ オブジェクトの実行メソッドについて解説します。
 
 メソッド | 説明
 --- | ---
-`Map<InstanceDescriptor, Future<ClusterCommandResult>> run (String command, String... args )` | Runs an asadmin command on all members of a Payara Micro Cluster.
-`Map<InstanceDescriptor, Future<ClusterCommandResult>> run (Collection<InstanceDescriptor> members, String command, String... args )` | Runs an asadmin command on specified members of a Payara Micro Cluster.
-`<T extends Serializable> Map<InstanceDescriptor, Future<T>> run (Callable<T> callable)` | Runs a Callable object on all members of a Payara Micro Cluster.
-`<T extends Serializable> Map<InstanceDescriptor, Future<T>> run (Collection<InstanceDescriptor> members, Callable<T> callable)` | Runs a Callable object on specified members of a Payara Micro Cluster.
+`Map<InstanceDescriptor, Future<ClusterCommandResult>> run (String command, String... args )` | Payara Micro クラスタのすべてのメンバーで asadmin コマンドを実行する。
+`Map<InstanceDescriptor, Future<ClusterCommandResult>> run (Collection<InstanceDescriptor> members, String command, String... args )` | Payara Micro クラスタの特定のメンバーで asadmin コマンドを実行する。
+`<T extends Serializable> Map<InstanceDescriptor, Future<T>> run (Callable<T> callable)` | Payara Micro クラスタのすべてのメンバーで Callable オブジェクトを実行する。
+`<T extends Serializable> Map<InstanceDescriptor, Future<T>> run (Collection<InstanceDescriptor> members, Callable<T> callable)` | Payara Micro クラスタの特定のメンバーで Callable オブジェクトを実行する。
 
 #### <a name="13225-get-methods"></a>13.2.2.5 取得メソッド
 このセクションでは起動中の Payara Micro インスタンスの情報を取得するメソッドについて解説します。ブート前のインスタンスに対する _Get_ メソッドについては、[構成メソッドのセクション](#1321-configuration-methods) を参照してください。
 
 メソッド | 説明
 --- | ---
-`Collection<InstanceDescriptor> getClusteredPayaras()` | Returns a collection of instance descriptors for all the Payara Micros instances in a cluster.
-`Collection<String> getDeployedApplicationNames()` | Returns the names of the deployed applications.
-`String getInstanceName()` | Returns the instance name.
-`InstanceDescriptor getLocalDescriptor()` | Returns the instance descriptor of the instance the method is run on.
+`Collection<InstanceDescriptor> getClusteredPayaras()` | クラスタにあるすべての Payara Micro インスタンスのインスタンス記述子のコレクションを返す。
+`Collection<String> getDeployedApplicationNames()` | デプロイされているアプリケーション名を返す。
+`String getInstanceName()` | インスタンス名を返す。
+`InstanceDescriptor getLocalDescriptor()` | このメソッドが実行されたインスタンスのインスタンス記述子を返す。
