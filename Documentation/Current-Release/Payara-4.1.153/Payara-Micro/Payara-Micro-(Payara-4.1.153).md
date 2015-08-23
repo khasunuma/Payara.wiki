@@ -371,7 +371,7 @@ public class EmbeddedPayara
 }
 ```
 
-`run` メソッドを使用してクラスタ内の一部のインスタンスに対して実行する例については [previous section](#422-deploying-an-application-programmatically-to-a-bootstrapped-instance) を参照してください。
+`run` メソッドを使用してクラスタ内の一部のインスタンスに対して実行する例については [前のセクション](#422-deploying-an-application-programmatically-to-a-bootstrapped-instance) を参照してください。
 
 # <a name="5-configuring-an-instance"></a>5. インスタンスの構成
 このセクションでは Payara Micro インスタンスの構成方法についてみてゆきます。
@@ -379,7 +379,7 @@ public class EmbeddedPayara
 ## <a name="51-configuring-an-instance-from-the-command-line"></a>5.1 コマンドラインからのインスタンスの構成
 [セクション 4.1](#41-deploying-an-application-from-the-command-line) で示したように、インスタンスの構成と起動は１行で完結しなければなりません。
 
-利用可能なオプションについては、JAR を `--help` オプション付きで実行するか、あるいは [付録](#9-appendices) の [Payara Micro Command Line Options](#91-payara-micro-command-line-options) セクションで調べることができます。
+利用可能なオプションについては、JAR を `--help` オプション付きで実行するか、あるいは [付録](#9-appendices) の [Payara Micro のコマンドライン・オプション](#91-payara-micro-command-line-options) セクションで調べることができます。
 
 インスタンスに対する一般的な起動、構成、アプリケーションのデプロイについては以下のようになります:
 
@@ -398,7 +398,7 @@ Payara Micro インスタンスをプログラムから構成する場合には�
 
 利用可能な構成メソッドは IDE によって見つけられるはずで、主な IDE が搭載しているオート・コンプリート機能を使用することでそれらを見ることができるでしょう。その他の方法としては [付録](#13-appendices) セクションの [構成メソッド](#1321-payara-micro-configuration-methods) で調べることが挙げられます。
 
-既に [Deploying an Application Programmatically](#421-deploying-an-application-programmatically-during-bootstrap) セクションで注記したように、インスタンスの初期化中に必要な構成コマンドを 1 行で呼び出すか、あるいは `PayaraMicro` 変数の作成後に行を分割して呼び出すことができます。
+既に [ブート時のアプリケーションのデプロイ](#421-deploying-an-application-programmatically-during-bootstrap) セクションで注記したように、インスタンスの初期化中に必要な構成コマンドを 1 行で呼び出すか、あるいは `PayaraMicro` 変数の作成後に行を分割して呼び出すことができます。
 
 ここで、異なる HTTP とクラスタ・ポートをワンライナーで指定した例を以下に示します:
 
