@@ -113,11 +113,11 @@ JBatch は内部的にはスキーマ当たり 1 つを超えるバッチ・テ�
 ## <a name="61-set-batch-runtime-configuration"></a>6.1 set-batch-runtime-configuration
 バッチ・ランタイムの構成を設定します。このコマンドを使用するには管理サーバーが起動している必要があります。
 
-| Option | Shortcut | Description | Default | Mandatory |
+| オプション | 短縮名 | 説明 | 既定値 | 必須 |
 |-----------------------------|----------|-------------------------------------------------------------------|---------|---------------------------------------------|
-| --target |  | The instance or cluster to set the JBatch configuration of. | server | No |
-| --datasourcelookupname | -d | Sets the name of the datasource to lookup and use. |  | Yes, or specify _executorServiceLookupName_ |
-| --executorservicelookupname | -x | Sets the name of the executor service to lookup and use. |  | Yes, or specify _datasourceLookupName_ |
-| --schemaName | -n | Sets the name of the database schema that holds the batch tables. | APP | No |
-| --tablePrefix |  | Sets the prefix to apply to the batch table name. |  | No |
-| --tableSuffix |  | Sets the suffix to apply to the batch table name. |  | No |
+| --target |  | JBatch 構成を設定するインスタンスまたはクラスタ。 | server | 任意 |
+| --datasourcelookupname | -d | 検出および使用するデータソース名を指定する。 |  | 必須、または _executorServiceLookupName_ の設定値 |
+| --executorservicelookupname | -x | 検出および使用する Executor サービス名を指定する。 |  | 必須、または _executorserviceLookupName_ の設定値 |
+| --schemaName | -n | バッチ・テーブルを含むデータベース・スキーマ名を設定する。 | APP | 任意 |
+| --tablePrefix |  | バッチ・テーブル名に適用する接頭辞を設定する。 |  | 任意 |
+| --tableSuffix |  | バッチ・テーブル名に適用する接尾辞を設定する。 |  | 任意 |
