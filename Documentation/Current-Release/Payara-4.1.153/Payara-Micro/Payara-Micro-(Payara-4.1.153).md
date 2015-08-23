@@ -546,11 +546,11 @@ asadmin コマンドを実行するには 2 つのメソッドが用意されて
 
 2 つのメソッドの使用例がそれぞれ [4.2.2](#422-deploying-an-application-programmatically-to-a-bootstrapped-instance) と [4.2.2.1](#4221-deploying-an-application-to multiple-bootstrapped-instances-programmatically) にあります。最初の例は `getClusteredPayara()` メソッドを用いてクラスタ内で実行中のインスタンスの _InstanceDescriptor_ 識別子のコレクションを作成する 1 つの方法です。
 
-# <a name="11-running-callable-objects-on-bootstrapped-instances"></a>11. ブート済インスタンス上での Callable Objects の実行
-Like with running asadmin commands, there are two methods available for running Callable objects, both also named `run`.
+# <a name="11-running-callable-objects-on-bootstrapped-instances"></a>11. ブート済インスタンス上での Callable オブジェクトの実行
+asadmin コマンドを実行するのと同様に、Callable オブジェクトを実行する 2 つのメソッドがあります。いずれの名前も `run` です。
 
-The two methods also work in a similar way to the two asadmin run methods: the first, `run(Callable<T> callable)`, runs the specified Callable on all instances in a runtime's cluster, and the second, `run(Collection<InstanceDescriptor> members, Callable<T> callable)`, runs the Callable on a subset of the instances in a runtime's cluster.
-Both return a Map with a key/value type of `<InstanceDescriptor, Future<T>>`, where the type variable _T_ is Serializable.
+2 つのメソッドは、2 つの asadmin コマンド実行メソッドの使い方とよく似ています。1 つは `run(Callable<T> callable)` で、実行中のクラスタの全インスタンスで指定した Callable オブジェクトを実行します。もう 1 つは `run(Collection<InstanceDescriptor> members, Callable<T> callable)` で、実行中のクラスタのインスタンスの一部で Callable オブジェクトを実行します。
+いずれも `<InstanceDescriptor, Future<T>>` 形式のキー/値 の Map を返します。型変数 _T_ はシリアライズ可能です。
 
 # 12. <a name="12-firing-and-listening-for-cdi-events"></a>CDI イベントの実行と待機
 Payara Micro has the ability to listen for and fire CDI events across the cluster of a PayaraMicroRuntime instance.
