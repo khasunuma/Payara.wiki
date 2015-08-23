@@ -22,8 +22,8 @@
 * [8. Payara Micro と Maven](#8-payara-micro-and-maven)
 * [9. Payara Micro の HTTP/HTTPS 自動バインド](#9-payara-micro-http-and-https-auto-binding)
 * [10. ブート済インスタンス上での asadmin コマンドの実行](#10-running-asadmin-commands-on-bootstrapped-instances)
-* [11. ブート済インスタンス上での Callable Objects の実行](#11-running-callable-objects-on-bootstrapped-instances)
-* [12. CDI イベントの実行と待機](#12-firing-and-listening-for-cdi-events)
+* [11. ブート済インスタンス上での Callable オブジェクトの実行](#11-running-callable-objects-on-bootstrapped-instances)
+* [12. CDI イベントの実行とリスン](#12-firing-and-listening-for-cdi-events)
 * [13. 付録](#13-appendices)
   * [13.1 Payara Micro のコマンドライン・オプション](#131-payara-micro-command-line-options)
   * [13.2 Payara Micro API](#132-payara-micro-api)
@@ -552,10 +552,10 @@ asadmin コマンドを実行するのと同様に、Callable オブジェクト
 2 つのメソッドは、2 つの asadmin コマンド実行メソッドの使い方とよく似ています。1 つは `run(Callable<T> callable)` で、実行中のクラスタの全インスタンスで指定した Callable オブジェクトを実行します。もう 1 つは `run(Collection<InstanceDescriptor> members, Callable<T> callable)` で、実行中のクラスタのインスタンスの一部で Callable オブジェクトを実行します。
 いずれも `<InstanceDescriptor, Future<T>>` 形式のキー/値 の Map を返します。型変数 _T_ はシリアライズ可能です。
 
-# 12. <a name="12-firing-and-listening-for-cdi-events"></a>CDI イベントの実行と待機
-Payara Micro has the ability to listen for and fire CDI events across the cluster of a PayaraMicroRuntime instance.
+# 12. <a name="12-firing-and-listening-for-cdi-events"></a>CDI イベントの実行とリスン
+Payara Micro は PayaraMicroRuntime インスタンスのクラスタに渡って CDI イベントの実行とリスンが可能です
 
-You can view the methods associated with CDI Events in the [appendices](#13223-cdi-methods).
+CDI イベントと連携するためのメソッドについては [付録](#13223-cdi-methods) を参照してください。
 
 # <a name="13-appendices"></a>13. 付録
 
